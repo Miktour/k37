@@ -126,8 +126,8 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* form -> lead endpoint (MAX через Cloudflare Worker) */
-  var LEAD_ENDPOINT = ""; // например https://mik-lead.example.workers.dev
+  /* form -> email через FormSubmit (без сервера) */
+  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/meb37@yandex.ru";
 
   function showStatus(kind, text) {
     var box = document.getElementById("formStatus");
@@ -152,9 +152,12 @@
       var payload = {
         name: name.trim(),
         phone: phone.trim(),
-        comment: comment.trim(),
+        comment: comment.trim() || "—",
         page: location.href,
-        sentAt: new Date().toISOString()
+        _subject: "Заявка с сайта МиК: " + name.trim() + ", " + phone.trim(),
+        _template: "table",
+        _captcha: "false",
+        _honey: ""
       };
 
       if (!LEAD_ENDPOINT) {
