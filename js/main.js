@@ -167,18 +167,29 @@
 
       if (button) { button.disabled = true; button.textContent = "Отправляем…"; }
 
+      var body = new URLSearchParams();
+      Object.keys(payload).forEach(function (key) { body.append(key, payload[key]); });
+
       fetch(LEAD_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
       })
         .then(function (response) {
           if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.text();
+        })
+        .then(function (text) {
+          var data = {};
+          try { data = JSON.parse(text); } catch (err) { data = {}; }
+          if (data.success === "false" || data.success === false) {
+            throw new Error(data.message || "rejected");
+          }
           showStatus("is-ok", "Заявка отправлена. Перезвоним в рабочее время — Пн–Пт с 9:00 до 17:30.");
           form.reset();
         })
         .catch(function () {
-          showStatus("is-error", "Не удалось отправить. Позвоните: +7 (902) 747-33-63 или напишите в MAX.");
+          showStatus("is-error", "Не удалось отправить. Позвоните: +7 (902) 747-33-63 — примем заявку по телефону.");
         })
         .then(function () {
           if (button) { button.disabled = false; button.textContent = "Отправить заявку"; }
