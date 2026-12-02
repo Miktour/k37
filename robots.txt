@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miktour.github.io/k37/sitemap.xml

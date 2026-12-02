@@ -82,7 +82,7 @@
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
-    lightboxImg.src = "";
+    lightboxImg.removeAttribute("src");
     document.body.style.overflow = "";
   }
 
