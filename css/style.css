@@ -464,6 +464,10 @@ p:last-child { margin-bottom: 0; }
 .field textarea:focus { outline: none; border-color: var(--brass); }
 .field textarea { resize: vertical; min-height: 92px; }
 .form .btn { width: 100%; margin-top: 6px; }
+.form__status { display: none; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); font-size: 14px; line-height: 1.45; }
+.form__status.is-visible { display: block; }
+.form__status.is-ok { color: #2c5f3d; background: #edf5ef; border: 1px solid #cfe3d4; }
+.form__status.is-error { color: #8a3b2f; background: #fbeeeb; border: 1px solid #e7cfc9; }
 .form__privacy { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
 
 /* ---------- footer ---------- */

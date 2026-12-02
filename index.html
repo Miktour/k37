@@ -471,8 +471,9 @@
             <label for="comment">Что нужно</label>
             <textarea id="comment" name="comment" placeholder="Например: кухня 3,2 м, МДФ эмаль, встроенная техника"></textarea>
           </div>
-          <button class="btn" type="submit">Отправить заявку</button>
-          <p class="form__privacy">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Заявка уйдёт нам в WhatsApp — ответим в рабочее время.</p>
+          <button class="btn" type="submit" id="formSubmit">Отправить заявку</button>
+          <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+          <p class="form__privacy">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Если заявка не ушла — позвоните: <a href="tel:+79027473363" style="border-bottom:1px solid var(--line)">+7 (902) 747-33-63</a>.</p>
         </form>
       </div>
     </div>

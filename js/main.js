@@ -126,24 +126,60 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* form -> WhatsApp */
+  /* form -> lead endpoint (MAX через Cloudflare Worker) */
+  var LEAD_ENDPOINT = ""; // например https://mik-lead.example.workers.dev
+
+  function showStatus(kind, text) {
+    var box = document.getElementById("formStatus");
+    if (!box) return;
+    box.textContent = text;
+    box.className = "form__status is-visible " + kind;
+  }
+
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var name = (form.querySelector("#name") || {}).value || "";
       var phone = (form.querySelector("#phone") || {}).value || "";
       var comment = (form.querySelector("#comment") || {}).value || "";
+      var button = form.querySelector("#formSubmit");
+
       if (!name.trim() || !phone.trim()) {
-        alert("Пожалуйста, укажите имя и телефон.");
+        showStatus("is-error", "Укажите имя и телефон — иначе мы не сможем перезвонить.");
         return;
       }
-      var text =
-        "Заявка с сайта\n" +
-        "Имя: " + name + "\n" +
-        "Телефон: " + phone +
-        (comment.trim() ? "\nКомментарий: " + comment : "");
-      window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank");
-      form.reset();
+
+      var payload = {
+        name: name.trim(),
+        phone: phone.trim(),
+        comment: comment.trim(),
+        page: location.href,
+        sentAt: new Date().toISOString()
+      };
+
+      if (!LEAD_ENDPOINT) {
+        showStatus("is-error", "Отправка пока не подключена. Позвоните: +7 (902) 747-33-63 — примем заявку по телефону.");
+        return;
+      }
+
+      if (button) { button.disabled = true; button.textContent = "Отправляем…"; }
+
+      fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          showStatus("is-ok", "Заявка отправлена. Перезвоним в рабочее время — Пн–Пт с 9:00 до 17:30.");
+          form.reset();
+        })
+        .catch(function () {
+          showStatus("is-error", "Не удалось отправить. Позвоните: +7 (902) 747-33-63 или напишите в MAX.");
+        })
+        .then(function () {
+          if (button) { button.disabled = false; button.textContent = "Отправить заявку"; }
+        });
     });
   }
 
