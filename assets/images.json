@@ -7,43 +7,7 @@
  },
  {
   "group": "classic",
-  "file": "classic-02.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "classic",
   "file": "classic-03.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "classic",
-  "file": "classic-04.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "classic",
-  "file": "classic-05.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "classic",
-  "file": "classic-06.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "classic",
-  "file": "classic-07.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "classic",
-  "file": "classic-08.webp",
   "w": 1125,
   "h": 1500
  },
@@ -61,19 +25,13 @@
  },
  {
   "group": "classic",
-  "file": "classic-11.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "classic",
-  "file": "classic-12.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "classic",
   "file": "classic-13.webp",
+  "w": 1125,
+  "h": 1500
+ },
+ {
+  "group": "classic",
+  "file": "classic-15.webp",
   "w": 1125,
   "h": 1500
  },
@@ -97,24 +55,6 @@
  },
  {
   "group": "modern",
-  "file": "modern-04.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "modern",
-  "file": "modern-05.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "modern",
-  "file": "modern-06.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "modern",
   "file": "modern-07.webp",
   "w": 1500,
   "h": 1125
@@ -127,39 +67,21 @@
  },
  {
   "group": "modern",
-  "file": "modern-09.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "modern",
-  "file": "modern-10.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "modern",
-  "file": "modern-11.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "modern",
   "file": "modern-12.webp",
   "w": 1500,
   "h": 1125
  },
  {
-  "group": "color",
-  "file": "color-01.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "color",
-  "file": "color-02.webp",
+  "group": "modern",
+  "file": "modern-13.webp",
   "w": 1125,
   "h": 1500
+ },
+ {
+  "group": "modern",
+  "file": "modern-14.webp",
+  "w": 1500,
+  "h": 1125
  },
  {
   "group": "color",
@@ -180,14 +102,14 @@
   "h": 1500
  },
  {
-  "group": "wood",
-  "file": "wood-01.webp",
-  "w": 1500,
-  "h": 1125
+  "group": "color",
+  "file": "color-06.webp",
+  "w": 1125,
+  "h": 1500
  },
  {
-  "group": "wood",
-  "file": "wood-02.webp",
+  "group": "color",
+  "file": "color-07.webp",
   "w": 1125,
   "h": 1500
  },
@@ -199,68 +121,20 @@
  },
  {
   "group": "wood",
-  "file": "wood-04.webp",
-  "w": 1500,
-  "h": 1125
- },
- {
-  "group": "wood",
-  "file": "wood-05.webp",
+  "file": "wood-06.webp",
   "w": 1500,
   "h": 1125
  },
  {
   "group": "wardrobe",
-  "file": "wardrobe-01.webp",
+  "file": "wood-01.webp",
   "w": 1500,
   "h": 1125
  },
  {
   "group": "wardrobe",
-  "file": "wardrobe-02.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-03.webp",
-  "w": 1125,
-  "h": 1500
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-04.webp",
+  "file": "wardrobe-09.webp",
   "w": 1500,
-  "h": 1082
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-05.webp",
-  "w": 1500,
-  "h": 1061
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-06.webp",
-  "w": 1500,
-  "h": 1061
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-07.webp",
-  "w": 1500,
-  "h": 1060
- },
- {
-  "group": "wardrobe",
-  "file": "wardrobe-08.webp",
-  "w": 1500,
-  "h": 1060
- },
- {
-  "group": "production",
-  "file": "production-01.webp",
-  "w": 1500,
-  "h": 1120
+  "h": 1125
  }
 ]
