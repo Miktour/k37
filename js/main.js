@@ -126,8 +126,10 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* form -> email через FormSubmit (без сервера) */
-  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/meb37@yandex.ru";
+  /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
+  var LEAD_ENDPOINT = ""; // https://api.web3forms.com/submit — включится после получения ключа
+  var LEAD_KEY = ""; // ключ Web3Forms для meb37@yandex.ru
+  var LEAD_EMAIL = "meb37@yandex.ru";
 
   function showStatus(kind, text) {
     var box = document.getElementById("formStatus");
@@ -150,18 +152,23 @@
       }
 
       var payload = {
+        access_key: LEAD_KEY,
+        subject: "Заявка с сайта МиК — " + name.trim(),
+        from_name: "Сайт «МиК»",
         name: name.trim(),
         phone: phone.trim(),
         comment: comment.trim() || "—",
         page: location.href,
-        _subject: "Заявка с сайта МиК: " + name.trim() + ", " + phone.trim(),
-        _template: "table",
-        _captcha: "false",
-        _honey: ""
+        botcheck: ""
       };
 
       if (!LEAD_ENDPOINT) {
-        showStatus("is-error", "Отправка пока не подключена. Позвоните: +7 (902) 747-33-63 — примем заявку по телефону.");
+        var subject = "Заявка с сайта: " + name.trim();
+        var body = "Имя: " + name.trim() + "\nТелефон: " + phone.trim() +
+          (comment.trim() ? "\nКомментарий: " + comment.trim() : "") +
+          "\nСтраница: " + location.href;
+        location.href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        showStatus("is-ok", "Открыли почтовое приложение — отправьте письмо. Если оно не открылось, позвоните: +7 (902) 747-33-63.");
         return;
       }
 
