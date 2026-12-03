@@ -6,7 +6,7 @@
   var mobileNav = document.getElementById("mobileNav");
   var mobileClose = document.getElementById("mobileClose");
   var filters = document.getElementById("filters");
-  var grid = document.getElementById("galleryGrid");
+  var grid = document.getElementById("galleryGrid") || document.body;
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightboxImg");
   var lightboxClose = document.getElementById("lightboxClose");
