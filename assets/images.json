@@ -202,5 +202,65 @@
   "file": "wood-11.webp",
   "w": 1500,
   "h": 1125
+ },
+ {
+  "group": "classic",
+  "file": "classic-16.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "classic",
+  "file": "classic-17.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "classic",
+  "file": "classic-18.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "classic",
+  "file": "classic-19.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "classic",
+  "file": "classic-20.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "modern",
+  "file": "modern-15.webp",
+  "w": 1125,
+  "h": 1320
+ },
+ {
+  "group": "modern",
+  "file": "modern-16.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "modern",
+  "file": "modern-17.webp",
+  "w": 1125,
+  "h": 1320
+ },
+ {
+  "group": "color",
+  "file": "color-08.webp",
+  "w": 1500,
+  "h": 990
+ },
+ {
+  "group": "color",
+  "file": "color-09.webp",
+  "w": 1125,
+  "h": 1320
  }
 ]
