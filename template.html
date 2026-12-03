@@ -26,10 +26,10 @@
       <span class="logo__sub">мебельная фабрика</span>
     </a>
     <nav class="nav">
-      <a href="#gallery" data-filter="all">Кухни</a>
-      <a href="#gallery" data-filter="wardrobe">Шкафы-купе</a>
+      <a href="#models">Каталог</a>
+      <a href="#gallery" data-filter="all">Работы</a>
       <a href="#production">Производство</a>
-      <a href="#guarantee">Гарантия</a>
+      <a href="#actions">Акции</a>
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="header__phone" href="tel:+79027473363">+7 (902) 747-33-63</a>
@@ -40,10 +40,10 @@
 
 <div class="mobile-nav" id="mobileNav">
   <button class="mobile-nav__close" type="button" aria-label="Закрыть меню" id="mobileClose">✕</button>
-  <a href="#gallery" data-filter="all">Кухни</a>
-  <a href="#gallery" data-filter="wardrobe">Шкафы-купе</a>
+  <a href="#models">Каталог</a>
+  <a href="#gallery" data-filter="all">Работы</a>
   <a href="#production">Производство</a>
-  <a href="#guarantee">Гарантия</a>
+  <a href="#actions">Акции</a>
   <a href="#contacts">Контакты</a>
   <a class="mobile-nav__phone" href="tel:+79027473363">+7 (902) 747-33-63</a>
 </div>
@@ -57,17 +57,78 @@
     </div>
     <div class="container hero__content">
       <span class="eyebrow">Мебельная фабрика с 1995 года</span>
-      <h1>Кухни на заказ от производителя</h1>
-      <p class="hero__lead">Иваново, Ярославль, Владимир, Кострома. Делаем фасады сами, раскраиваем и присаживаем на станках ЧПУ. Замер и проект — бесплатно.</p>
+      <h1>Вы у себя дома</h1>
+      <p class="hero__lead">Кухни, шкафы-купе и мебель на заказ. Иваново, Ярославль, Владимир, Кострома — своё производство, бесплатный замер и 3D-проект.</p>
       <div class="hero__actions">
-        <a class="btn" href="#form">Рассчитать кухню</a>
-        <a class="btn btn--outline-light" href="tel:+79027473363">Позвонить</a>
+        <a class="btn" href="#form">Рассчитать стоимость</a>
+        <a class="btn btn--outline-light" href="#gallery" data-filter="all">Смотреть работы</a>
       </div>
-      <div class="hero__stats">
+    </div>
+    <div class="container hero__tiles">
+      <a class="tile" href="#models">
+        <img src="assets/img/classic-03.webp" alt="Кухни на заказ" width="1125" height="1500" loading="lazy">
+        <span>Кухни</span>
+      </a>
+      <a class="tile" href="#gallery" data-filter="wardrobe">
+        <img src="assets/img/wardrobe-01.webp" alt="Шкафы-купе на заказ" width="1500" height="1125" loading="lazy">
+        <span>Шкафы-купе</span>
+      </a>
+      <a class="tile" href="#hallways">
+        <img src="assets/img/living-01.webp" alt="Прихожие на заказ" width="701" height="438" loading="lazy">
+        <span>Прихожие</span>
+      </a>
+      <a class="tile" href="#gallery" data-filter="all">
+        <img src="assets/img/custom-01.webp" alt="Мебель по эскизам" width="1130" height="1500" loading="lazy">
+        <span>По эскизам</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-strip__grid">
         <div class="stat"><div class="stat__value">с 1995</div><div class="stat__label">года на рынке</div></div>
         <div class="stat"><div class="stat__value">0 ₽</div><div class="stat__label">замер и 3D-проект</div></div>
         <div class="stat"><div class="stat__value">0,1 мм</div><div class="stat__label">точность ЧПУ</div></div>
         <div class="stat"><div class="stat__value">2 салона</div><div class="stat__label">Иваново и Ярославль</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="section" id="models">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Каталог</span>
+        <h2>Кухни по стилям</h2>
+        <p>Выберите направление — покажем работы и посчитаем под ваши размеры.</p>
+      </div>
+      <div class="models">
+        <a class="model reveal" href="#gallery" data-filter="classic">
+          <div class="model__media"><img src="assets/img/classic-01.webp" alt="Классические кухни на заказ" width="1500" height="1125" loading="lazy"></div>
+          <span class="model__label">Кухни</span>
+          <h3>Классика</h3>
+          <p>Эмаль, патина, резные карнизы — кухни, которые не выходят из моды.</p>
+        </a>
+        <a class="model reveal" href="#gallery" data-filter="modern">
+          <div class="model__media"><img src="assets/img/modern-01.webp" alt="Современные кухни на заказ" width="1125" height="1500" loading="lazy"></div>
+          <span class="model__label">Кухни</span>
+          <h3>Современные</h3>
+          <p>Ровные фасады, встроенная техника, минимум деталей.</p>
+        </a>
+        <a class="model reveal" href="#gallery" data-filter="color">
+          <div class="model__media"><img src="assets/img/color-03.webp" alt="Цветные кухни на заказ" width="1125" height="1500" loading="lazy"></div>
+          <span class="model__label">Кухни</span>
+          <h3>Цветные</h3>
+          <p>Эмаль и акрил любых оттенков — от нежно-голубого до графита.</p>
+        </a>
+        <a class="model reveal" href="#gallery" data-filter="wood">
+          <div class="model__media"><img src="assets/img/wood-03.webp" alt="Кухни с фасадами под дерево" width="1125" height="1500" loading="lazy"></div>
+          <span class="model__label">Кухни</span>
+          <h3>Под дерево</h3>
+          <p>Шпон дуба и массив: тёплая фактура без «пластика».</p>
+        </a>
       </div>
     </div>
   </section>
@@ -211,19 +272,33 @@
     </div>
   </section>
 
-  <!-- PROMO -->
-  <section class="section section--tight">
+  <!-- ACTIONS -->
+  <section class="section section--paper" id="actions">
     <div class="container">
-      <div class="promo reveal">
-        <div class="promo__text">
-          <span class="eyebrow" style="color:#d9b98c">Акция</span>
-          <h2>Вытяжка в подарок при заказе кухни с порталом</h2>
-          <p>Комплектуем кухни техникой по оптовым ценам. Количество подарков ограничено — уточните при расчёте проекта.</p>
-          <a class="btn btn--light" href="#form" style="margin-top: 12px;">Получить подарок</a>
-        </div>
-        <div class="promo__media">
-          <img src="assets/img/promo-01.webp" alt="Кухня с порталом под вытяжку" width="1500" height="1125" loading="lazy">
-        </div>
+      <div class="section-head">
+        <span class="eyebrow">Акции</span>
+        <h2>Покупка выгоднее</h2>
+        <p>Действуют до конца месяца — уточните при расчёте проекта.</p>
+      </div>
+      <div class="actions">
+        <article class="action reveal">
+          <span class="action__tag">Подарок</span>
+          <h3>Вытяжка в подарок</h3>
+          <p>При заказе кухни с порталом. Количество подарков ограничено — успевайте.</p>
+          <a class="action__link" href="#form">Получить подарок →</a>
+        </article>
+        <article class="action reveal">
+          <span class="action__tag">Техника</span>
+          <h3>Техника по оптовым ценам</h3>
+          <p>Комплектуем кухню встраиваемой техникой со скидкой от розницы.</p>
+          <a class="action__link" href="#form">Рассчитать комплект →</a>
+        </article>
+        <article class="action reveal">
+          <span class="action__tag">Бесплатно</span>
+          <h3>Замер и 3D-проект — 0 ₽</h3>
+          <p>Приедем с планшетом, снимем размеры и покажем проект до подписания договора.</p>
+          <a class="action__link" href="#form">Записаться на замер →</a>
+        </article>
       </div>
     </div>
   </section>
