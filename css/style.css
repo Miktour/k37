@@ -162,6 +162,7 @@ p:last-child { margin-bottom: 0; }
 .header__phone { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .header__cta { padding: 12px 22px; font-size: 14px; }
 
+.header--solid,
 .header.is-solid {
   background: rgba(250, 248, 245, 0.95);
   backdrop-filter: blur(10px);
