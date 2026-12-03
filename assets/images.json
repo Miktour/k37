@@ -136,5 +136,23 @@
   "file": "wardrobe-09.webp",
   "w": 1500,
   "h": 1125
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-10.webp",
+  "w": 1125,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-11.webp",
+  "w": 1125,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-12.webp",
+  "w": 1500,
+  "h": 1125
  }
 ]
