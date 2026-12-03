@@ -172,5 +172,35 @@
   "file": "wardrobe-15.webp",
   "w": 718,
   "h": 449
+ },
+ {
+  "group": "wood",
+  "file": "wood-07.webp",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "group": "wood",
+  "file": "wood-08.webp",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "group": "wood",
+  "file": "wood-09.webp",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "group": "wood",
+  "file": "wood-10.webp",
+  "w": 1500,
+  "h": 1125
+ },
+ {
+  "group": "wood",
+  "file": "wood-11.webp",
+  "w": 1500,
+  "h": 1125
  }
 ]
