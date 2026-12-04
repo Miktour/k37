@@ -274,5 +274,47 @@
   "file": "wardrobe-17.webp",
   "w": 1500,
   "h": 978
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-18.webp",
+  "w": 1130,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-19.webp",
+  "w": 1130,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-20.webp",
+  "w": 1130,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-21.webp",
+  "w": 1500,
+  "h": 1130
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-22.webp",
+  "w": 1500,
+  "h": 1130
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-23.webp",
+  "w": 1500,
+  "h": 1130
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-24.webp",
+  "w": 1500,
+  "h": 1130
  }
 ]
