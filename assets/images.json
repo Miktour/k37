@@ -262,5 +262,17 @@
   "file": "color-09.webp",
   "w": 1125,
   "h": 1320
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-16.webp",
+  "w": 1308,
+  "h": 1500
+ },
+ {
+  "group": "wardrobe",
+  "file": "wardrobe-17.webp",
+  "w": 1500,
+  "h": 978
  }
 ]
