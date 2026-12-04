@@ -448,6 +448,26 @@ p:last-child { margin-bottom: 0; }
 }
 
 
+
+/* ---------- seo text & faq ---------- */
+
+.seo-text { background: #fff; padding-top: clamp(44px, 5vw, 76px); padding-bottom: clamp(44px, 5vw, 76px); }
+.seo-text .container { max-width: 900px; }
+.seo-text h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 34px 0 12px; }
+.seo-text h2:first-child { margin-top: 0; }
+.seo-text h3 { font-size: 20px; margin: 22px 0 8px; }
+.seo-text p { color: var(--ink-2); font-size: 16.5px; line-height: 1.65; margin-bottom: 14px; }
+.seo-text ul, .seo-text ol { margin: 0 0 18px; padding-left: 22px; color: var(--ink-2); }
+.seo-text li { margin-bottom: 8px; font-size: 16px; line-height: 1.55; }
+
+.faq { margin-top: 18px; display: grid; gap: 10px; }
+.faq__item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.faq__item summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 16px; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; float: right; color: var(--brass); font-weight: 400; }
+.faq__item[open] summary::after { content: "–"; }
+.faq__answer { padding: 0 16px 14px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+
 /* ---------- sitemap page ---------- */
 
 .sitemap { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); }
