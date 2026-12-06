@@ -678,6 +678,42 @@ p:last-child { margin-bottom: 0; }
   border-radius: var(--radius);
 }
 
+
+/* ---------- плавающая кнопка ---------- */
+
+.fab {
+  position: fixed;
+  right: clamp(14px, 3vw, 28px);
+  bottom: clamp(14px, 3vw, 28px);
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: #fff;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 26px -10px rgba(140, 101, 55, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, background 0.2s ease;
+}
+.fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.fab:hover { background: var(--brass-dark); }
+.fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.fab svg { width: 18px; height: 18px; flex: none; }
+.fab__short { display: none; }
+
+@media (max-width: 560px) {
+  .fab { padding: 12px 16px; font-size: var(--fs-sm); bottom: 16px; right: 14px; }
+  .fab__full { display: none; }
+  .fab__short { display: inline; }
+}
+
 /* ---------- reveal ---------- */
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }

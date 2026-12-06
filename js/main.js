@@ -23,6 +23,15 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* плавающая кнопка «Вызвать замерщика» */
+  var fab = document.getElementById("fab");
+  function toggleFab() {
+    if (!fab) return;
+    fab.classList.toggle("is-visible", window.scrollY > 420);
+  }
+  window.addEventListener("scroll", toggleFab, { passive: true });
+  toggleFab();
+
   /* mobile menu */
   function closeMenu() {
     if (!mobileNav) return;
