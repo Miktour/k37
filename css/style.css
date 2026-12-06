@@ -753,20 +753,19 @@ p:last-child { margin-bottom: 0; }
   gap: 9px;
   padding: 13px 20px;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
   font-size: var(--fs-md);
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 14px 30px -12px rgba(23, 23, 24, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  box-shadow: 0 14px 30px -14px rgba(23, 23, 24, 0.35), inset 0 0 0 1px rgba(168, 127, 79, 0.85);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   pointer-events: none;
   transition: opacity 0.28s ease, transform 0.28s ease, background 0.2s ease;
 }
 .fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-.fab:hover { background: var(--brass-dark); }
-.fab.is-visible { border: 1px solid rgba(255, 255, 255, 0.14); }
+.fab:hover { background: var(--ink); color: #fff; box-shadow: 0 16px 34px -14px rgba(23, 23, 24, 0.55), inset 0 0 0 1px var(--ink); }
 .fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .fab svg { width: 18px; height: 18px; flex: none; }
 .fab--call { display: none; }
