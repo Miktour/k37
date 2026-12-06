@@ -134,6 +134,9 @@ p:last-child { margin-bottom: 0; }
   .footer .logo__img { height: 28px; }
 }
 
+
+.brand-mark { display: block; height: clamp(40px, 4vw, 56px); width: auto; margin-bottom: 18px; opacity: 0.9; }
+
 /* ---------- header ---------- */
 
 .header {
