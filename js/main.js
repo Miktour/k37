@@ -137,6 +137,78 @@
   }
 
 
+
+  /* снег в блоке акции */
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvases = document.querySelectorAll(".snow");
+    if (!canvases.length) return;
+
+    canvases.forEach(function (canvas) {
+      var ctx = canvas.getContext("2d");
+      var flakes = [], w = 0, h = 0, raf = null;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        var rect = canvas.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var count = Math.max(20, Math.round(w / 26));
+        flakes = [];
+        for (var i = 0; i < count; i++) {
+          flakes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.9 + Math.random() * 2.1,
+            vy: 0.3 + Math.random() * 0.7,
+            vx: -0.2 + Math.random() * 0.4,
+            a: 0.25 + Math.random() * 0.55,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.phase += 0.012;
+          f.x += f.vx + Math.sin(f.phase) * 0.22;
+          f.y += f.vy;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x < -4) f.x = w + 4;
+          if (f.x > w + 4) f.x = -4;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(draw);
+      }
+
+      function start() { if (!raf) draw(); }
+      function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+      resize();
+      window.addEventListener("resize", function () { resize(); });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { start(); } else { stop(); } });
+        }, { threshold: 0.15 }).observe(canvas);
+      } else {
+        start();
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { stop(); } else { start(); }
+      });
+    });
+  })();
+
   /* таймер акции */
   var timerRoot = document.getElementById("promoTimer");
   if (timerRoot) {
