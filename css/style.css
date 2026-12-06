@@ -123,14 +123,14 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- логотип-картинка ---------- */
 
-.logo__img { display: block; height: 28px; width: auto; flex: none; }
+.logo__img { display: block; height: 34px; width: auto; flex: none; }
 
 .header .logo__img { filter: brightness(0) invert(1); }
 .header.is-solid .logo__img,
 .header--solid .logo__img { filter: none; }
 .footer .logo__img { filter: brightness(0) invert(1); height: 32px; }
 @media (max-width: 560px) {
-  .logo__img { height: 26px; }
+  .logo__img { height: 28px; }
   .footer .logo__img { height: 28px; }
 }
 
@@ -152,7 +152,7 @@ p:last-child { margin-bottom: 0; }
   gap: clamp(12px, 1.6vw, 24px);
 }
 
-.logo { display: flex; align-items: center; gap: 10px; }
+.logo { display: flex; align-items: center; gap: 12px; }
 .logo__mark {
   font-family: var(--serif);
   font-size: var(--fs-4xl);
@@ -161,7 +161,7 @@ p:last-child { margin-bottom: 0; }
 }
 .logo__sub {
   white-space: nowrap;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0.75;
