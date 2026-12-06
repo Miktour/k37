@@ -753,12 +753,12 @@ p:last-child { margin-bottom: 0; }
   gap: 9px;
   padding: 13px 20px;
   border-radius: 999px;
-  background: var(--brass);
+  background: var(--ink);
   color: #fff;
   font-size: var(--fs-md);
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 12px 26px -10px rgba(140, 101, 55, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  box-shadow: 0 14px 30px -12px rgba(23, 23, 24, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   pointer-events: none;
@@ -766,6 +766,7 @@ p:last-child { margin-bottom: 0; }
 }
 .fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .fab:hover { background: var(--brass-dark); }
+.fab.is-visible { border: 1px solid rgba(255, 255, 255, 0.14); }
 .fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .fab svg { width: 18px; height: 18px; flex: none; }
 .fab--call { display: none; }
