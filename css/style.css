@@ -123,7 +123,7 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- логотип-картинка ---------- */
 
-.logo__img { display: block; height: 34px; width: auto; flex: none; }
+.logo__img { display: block; height: 36px; width: auto; flex: none; }
 
 .header .logo__img { filter: brightness(0) invert(1); }
 .header.is-solid .logo__img,
@@ -152,7 +152,7 @@ p:last-child { margin-bottom: 0; }
   gap: clamp(12px, 1.6vw, 24px);
 }
 
-.logo { display: flex; align-items: center; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 12px; flex: none; }
 .logo__mark {
   font-family: var(--serif);
   font-size: var(--fs-4xl);
