@@ -505,7 +505,7 @@ p:last-child { margin-bottom: 0; }
 
 .promo-timer {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 0.8fr;
   gap: clamp(24px, 4vw, 56px);
   align-items: center;
   background: var(--ink);
@@ -516,6 +516,16 @@ p:last-child { margin-bottom: 0; }
 .promo-timer h2 { font-size: clamp(26px, 3.2vw, 40px); margin-bottom: 14px; }
 .promo-timer p { color: rgba(255, 255, 255, 0.75); font-size: var(--fs-base); }
 .promo-timer .btn { margin-top: 18px; }
+
+.promo-timer__body .timer { margin-top: clamp(20px, 3vw, 30px); max-width: 420px; }
+.promo-timer__media img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
 
 .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .timer__cell {
