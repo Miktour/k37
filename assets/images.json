@@ -6,7 +6,7 @@
   "h": 1125
  },
  {
-  "group": "classic",
+  "group": "modern",
   "file": "classic-03.webp",
   "w": 1125,
   "h": 1500
@@ -36,7 +36,7 @@
   "h": 1500
  },
  {
-  "group": "modern",
+  "group": "classic",
   "file": "modern-01.webp",
   "w": 1125,
   "h": 1500
@@ -48,7 +48,7 @@
   "h": 1500
  },
  {
-  "group": "modern",
+  "group": "classic",
   "file": "modern-03.webp",
   "w": 1125,
   "h": 1500
@@ -222,7 +222,7 @@
   "h": 990
  },
  {
-  "group": "classic",
+  "group": "modern",
   "file": "classic-19.webp",
   "w": 1500,
   "h": 990
@@ -234,13 +234,13 @@
   "h": 990
  },
  {
-  "group": "modern",
+  "group": "classic",
   "file": "modern-15.webp",
   "w": 1125,
   "h": 1320
  },
  {
-  "group": "modern",
+  "group": "classic",
   "file": "modern-16.webp",
   "w": 1500,
   "h": 990
