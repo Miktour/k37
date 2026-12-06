@@ -120,6 +120,20 @@ p:last-child { margin-bottom: 0; }
 .btn--outline-light { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
 .btn--outline-light:hover { background: #fff; color: var(--ink); border-color: #fff; }
 
+
+/* ---------- логотип-картинка ---------- */
+
+.logo__img { display: block; height: 32px; width: auto; }
+.logo { gap: 14px; }
+.header .logo__img { filter: brightness(0) invert(1); }
+.header.is-solid .logo__img,
+.header--solid .logo__img { filter: none; }
+.footer .logo__img { filter: brightness(0) invert(1); height: 34px; }
+@media (max-width: 560px) {
+  .logo__img { height: 26px; }
+  .footer .logo__img { height: 28px; }
+}
+
 /* ---------- header ---------- */
 
 .header {
