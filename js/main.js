@@ -24,10 +24,11 @@
   onScroll();
 
   /* плавающая кнопка «Вызвать замерщика» */
-  var fab = document.getElementById("fab");
+  var fabs = document.querySelectorAll("[data-fab]");
   function toggleFab() {
-    if (!fab) return;
-    fab.classList.toggle("is-visible", window.scrollY > 420);
+    fabs.forEach(function (el) {
+      el.classList.toggle("is-visible", window.scrollY > 420);
+    });
   }
   window.addEventListener("scroll", toggleFab, { passive: true });
   toggleFab();
