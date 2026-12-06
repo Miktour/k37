@@ -136,6 +136,35 @@
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+
+  /* таймер акции */
+  var timerRoot = document.getElementById("promoTimer");
+  if (timerRoot) {
+    var end = new Date(timerRoot.getAttribute("data-end") || "2027-01-06T23:59:59+03:00").getTime();
+    var cells = {
+      days: timerRoot.querySelector('[data-t="days"]'),
+      hours: timerRoot.querySelector('[data-t="hours"]'),
+      mins: timerRoot.querySelector('[data-t="mins"]'),
+      secs: timerRoot.querySelector('[data-t="secs"]')
+    };
+    var tick = function () {
+      var left = end - Date.now();
+      if (left <= 0) {
+        timerRoot.classList.add("is-over");
+        timerRoot.innerHTML = "<p>Акция завершена — спросите о действующих условиях по телефону.</p>";
+        clearInterval(timerId);
+        return;
+      }
+      var s = Math.floor(left / 1000);
+      cells.days.textContent = Math.floor(s / 86400);
+      cells.hours.textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+      cells.mins.textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      cells.secs.textContent = String(s % 60).padStart(2, "0");
+    };
+    var timerId = setInterval(tick, 1000);
+    tick();
+  }
+
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
   var LEAD_ENDPOINT = ""; // https://api.web3forms.com/submit — включится после получения ключа
   var LEAD_KEY = ""; // ключ Web3Forms для meb37@yandex.ru
