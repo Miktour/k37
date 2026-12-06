@@ -692,6 +692,45 @@ p:last-child { margin-bottom: 0; }
 .compare-table tr:last-child td { border-bottom: 0; }
 .compare-note--small { font-size: var(--fs-md); color: var(--muted); margin-top: 16px; }
 
+
+/* ---------- отзывы ---------- */
+
+.rating-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 28px) clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.rating-strip__score { display: flex; align-items: center; gap: 16px; }
+.rating-strip__num { font-family: var(--serif); font-size: clamp(34px, 4vw, 46px); line-height: 1; }
+.rating-strip__meta { font-size: var(--fs-md); color: var(--muted); }
+.rating-strip__meta strong { display: block; color: var(--ink); font-weight: 600; font-size: var(--fs-base); }
+
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 26px); }
+.review {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.review__photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.review__body { display: flex; flex-direction: column; gap: 12px; padding: clamp(16px, 2.2vw, 22px); flex: 1; }
+.review__stars { color: var(--brass); letter-spacing: 3px; font-size: var(--fs-md); }
+.review__text { font-size: var(--fs-md); line-height: 1.55; color: var(--ink); margin: 0; }
+.review__author { margin-top: auto; font-size: var(--fs-sm); color: var(--muted); }
+.review__author strong { display: block; color: var(--ink); font-weight: 600; font-size: var(--fs-md); }
+.review__author a { color: var(--brass-dark); border-bottom: 1px solid rgba(168, 127, 79, 0.35); }
+
+@media (max-width: 1024px) { .reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .reviews { grid-template-columns: 1fr; } }
+
 /* ---------- split (production) ---------- */
 
 .split {
