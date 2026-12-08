@@ -1090,3 +1090,7 @@ body.page-home .promo { box-shadow: 0 24px 60px rgba(60, 45, 30, 0.10); }
   font-weight: 500;
   letter-spacing: 0.01em;
 }
+
+
+/* Кнопка «Смотреть все работы» под галереей */
+.gallery-more { margin-top: clamp(26px, 3vw, 40px); text-align: center; }
