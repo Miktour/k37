@@ -10,6 +10,10 @@
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightboxImg");
   var lightboxClose = document.getElementById("lightboxClose");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var lightboxCounter = document.getElementById("lightboxCounter");
+  var lightboxPrev = document.getElementById("lightboxPrev");
+  var lightboxNext = document.getElementById("lightboxNext");
   var form = document.getElementById("form");
 
   var PHONE = "79027473363";
@@ -82,28 +86,79 @@
   });
 
   /* lightbox */
-  function openLightbox(src, alt) {
-    if (!lightbox) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || "";
+  var lbItems = [];
+  var lbIndex = 0;
+
+  function renderLightbox() {
+    if (!lightbox || !lbItems.length) return;
+    var item = lbItems[lbIndex] || {};
+    lightboxImg.src = item.src || "";
+    lightboxImg.alt = item.alt || "";
+    if (lightboxCaption) lightboxCaption.textContent = item.caption || item.alt || "";
+    var many = lbItems.length > 1;
+    if (lightboxCounter) lightboxCounter.textContent = many ? (lbIndex + 1) + " / " + lbItems.length : "";
+    if (lightboxPrev) lightboxPrev.hidden = !many;
+    if (lightboxNext) lightboxNext.hidden = !many;
+  }
+
+  function openLightbox(items) {
+    if (!lightbox || !items || !items.length) return;
+    lbItems = items;
+    lbIndex = 0;
+    renderLightbox();
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
   }
+
+  function stepLightbox(direction) {
+    if (lbItems.length < 2) return;
+    lbIndex = (lbIndex + direction + lbItems.length) % lbItems.length;
+    renderLightbox();
+  }
+
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
     lightboxImg.removeAttribute("src");
+    lbItems = [];
     document.body.style.overflow = "";
+  }
+
+  function itemsFromCard(card) {
+    var img = card.querySelector("img");
+    var holder = card.closest("[data-project]");
+    var raw = (holder && holder.getAttribute("data-project")) || card.getAttribute("data-project");
+    if (raw) {
+      try {
+        var project = JSON.parse(raw);
+        if (project && project.length) return project;
+      } catch (e) { /* fallback ниже */ }
+    }
+    return [{
+      src: (img && (img.getAttribute("data-full") || img.src)) || "",
+      alt: (img && img.alt) || "",
+      caption: (card.querySelector(".card__caption") || {}).textContent || ""
+    }];
   }
 
   if (grid) {
     grid.addEventListener("click", function (event) {
       var card = event.target.closest(".card");
       if (!card) return;
-      var img = card.querySelector("img");
-      openLightbox(img.getAttribute("data-full") || img.src, img.alt);
+      var items = itemsFromCard(card);
+      if (lightboxImg && items[0]) {
+        openLightbox(items);
+        var thumb = card.querySelector("img");
+        var started = items.findIndex(function (it) {
+          return thumb && it.src && it.src.indexOf(thumb.getAttribute("src").split("/").pop()) !== -1;
+        });
+        if (started > 0) { lbIndex = started; renderLightbox(); }
+      }
     });
   }
+
+  if (lightboxPrev) lightboxPrev.addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(-1); });
+  if (lightboxNext) lightboxNext.addEventListener("click", function (e) { e.stopPropagation(); stepLightbox(1); });
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) {
     lightbox.addEventListener("click", function (event) {
@@ -115,7 +170,22 @@
       closeLightbox();
       closeMenu();
     }
+    if (lightbox && lightbox.classList.contains("is-open")) {
+      if (event.key === "ArrowLeft") stepLightbox(-1);
+      if (event.key === "ArrowRight") stepLightbox(1);
+    }
   });
+
+  if (lightbox) {
+    var touchStartX = 0;
+    lightbox.addEventListener("touchstart", function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
 
   /* reveal on scroll */
   var items = document.querySelectorAll(".reveal");

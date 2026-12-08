@@ -1,6 +1,67 @@
 [
  {
   "group": "classic",
+  "file": "proj-k1-after-01.webp",
+  "w": 1600,
+  "h": 900,
+  "project": {
+   "id": "k1",
+   "title": "Кухня в классике с патиной «серебро»",
+   "href": "proekt-kuhnya-klassika-1.html",
+   "photos": [
+    {
+     "file": "proj-k1-after-01.webp",
+     "caption": "Общий вид кухни-столовой с островом и хрустальной люстрой"
+    },
+    {
+     "file": "proj-k1-after-02.webp",
+     "caption": "Кухня с островом: белые фасады с патиной и чёрная столешница"
+    },
+    {
+     "file": "proj-k1-after-03.webp",
+     "caption": "Портал над плитой с резным карнизом и колоннами"
+    },
+    {
+     "file": "proj-k1-after-04.webp",
+     "caption": "Резной карниз и капитель на углу шкафа"
+    },
+    {
+     "file": "proj-k1-after-05.webp",
+     "caption": "Решётка радиатора под окном с каменной полкой"
+    },
+    {
+     "file": "proj-k1-after-06.webp",
+     "caption": "Верхние шкафы с витринами и порталом над плитой"
+    },
+    {
+     "file": "proj-k1-after-07.webp",
+     "caption": "Кухня целиком: остров, витрины, мозаичный фартук"
+    },
+    {
+     "file": "proj-k1-after-08.webp",
+     "caption": "Фасады нижнего ряда с филёнкой и встроенная микроволновка"
+    },
+    {
+     "file": "proj-k1-after-09.webp",
+     "caption": "Колонна с холодильником, встроенным в фасад"
+    },
+    {
+     "file": "proj-k1-after-10.webp",
+     "caption": "Остров со стороны гостиной"
+    },
+    {
+     "file": "proj-k1-after-11.webp",
+     "caption": "Пенал с холодильником и антресолями под потолок"
+    },
+    {
+     "file": "proj-k1-after-12.webp",
+     "caption": "Цоколь и примыкание к стене — подгонка без щелей"
+    }
+   ]
+  }
+ },
+ {
+  "group": "classic",
   "file": "classic-01.webp",
   "w": 1500,
   "h": 1125

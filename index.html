@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/img/hero.webp">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -221,6 +221,10 @@
       </div>
       <div class="gallery" id="galleryGrid">
         <figure class="card reveal" data-cat="classic">
+          <img src="assets/img/proj-k1-after-01.webp" alt="Кухня на заказ в классическом стиле — фабрика «МиК»" width="1600" height="900">
+          <figcaption class="card__caption">Кухня в классическом стиле</figcaption>
+        </figure>
+        <figure class="card reveal" data-cat="classic">
           <img src="assets/img/classic-01.webp" alt="Кухня на заказ в классическом стиле — фабрика «МиК»" width="1500" height="1125">
           <figcaption class="card__caption">Кухня в классическом стиле</figcaption>
         </figure>
@@ -241,7 +245,7 @@
           <figcaption class="card__caption">Кухня в классическом стиле</figcaption>
         </figure>
         <figure class="card card--tall reveal" data-cat="classic">
-          <img src="assets/img/classic-15.webp" alt="Кухня на заказ в классическом стиле — фабрика «МиК»" width="1125" height="1500">
+          <img src="assets/img/classic-15.webp" alt="Кухня на заказ в классическом стиле — фабрика «МиК»" width="1125" height="1500" loading="lazy">
           <figcaption class="card__caption">Кухня в классическом стиле</figcaption>
         </figure>
         <figure class="card card--tall reveal" data-cat="classic">
@@ -745,7 +749,13 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
   <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Закрыть">✕</button>
-  <img alt="" id="lightboxImg">
+  <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+  <figure class="lightbox__figure">
+    <img alt="" id="lightboxImg">
+    <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Следующее фото">›</button>
+  <div class="lightbox__counter" id="lightboxCounter" aria-live="polite"></div>
 </div>
 
 <a class="fab fab--form" data-fab href="#form" aria-label="Вызвать замерщика">

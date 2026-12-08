@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/logo-mik.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"Мебельная фабрика «МиК»",
 "description":"Кухни, шкафы-купе, прихожие и мебель на заказ. Своё производство с 1995 года.",
@@ -191,7 +191,13 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
   <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Закрыть">✕</button>
-  <img alt="" id="lightboxImg">
+  <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+  <figure class="lightbox__figure">
+    <img alt="" id="lightboxImg">
+    <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Следующее фото">›</button>
+  <div class="lightbox__counter" id="lightboxCounter" aria-live="polite"></div>
 </div>
 
 <a class="fab fab--form" data-fab href="kontakty.html#form" aria-label="Вызвать замерщика">
