@@ -1081,3 +1081,12 @@ body.page-home {
 }
 body.page-home .section--paper { background: rgba(243, 238, 231, 0.66); }
 body.page-home .promo { box-shadow: 0 24px 60px rgba(60, 45, 30, 0.10); }
+
+
+/* Карточка проекта: подпись видна всегда — на телефоне наведения нет */
+.card--project .card__caption {
+  opacity: 1;
+  transform: none;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
