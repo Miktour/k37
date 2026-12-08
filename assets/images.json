@@ -213,6 +213,51 @@
  },
  {
   "group": "classic",
+  "file": "proj-k5-after-01.webp",
+  "w": 1600,
+  "h": 1200,
+  "project": {
+   "id": "k5",
+   "title": "Кухня со шпоном и патиной «серебро»",
+   "href": "proekt-kuhnya-klassika-5.html",
+   "photos": [
+    {
+     "file": "proj-k5-after-01.webp",
+     "caption": "Кухня целиком: высокие шкафы, резной портал и встроенная духовка"
+    },
+    {
+     "file": "proj-k5-after-02.webp",
+     "caption": "Вид от окна: рабочая зона, мойка и холодильник"
+    },
+    {
+     "file": "proj-k5-after-03.webp",
+     "caption": "Угол с мойкой и варочной панелью в одну линию"
+    },
+    {
+     "file": "proj-k5-after-04.webp",
+     "caption": "Верхний ряд: карниз, фрезеровка и подсветка фартука"
+    },
+    {
+     "file": "proj-k5-after-05.webp",
+     "caption": "Портал над плитой и колонна высоких шкафов"
+    },
+    {
+     "file": "proj-k5-after-06.webp",
+     "caption": "Портал с резной вставкой и филёнчатые фасады"
+    },
+    {
+     "file": "proj-k5-after-07.webp",
+     "caption": "Фартук под камень и варочная панель крупным планом"
+    },
+    {
+     "file": "proj-k5-after-08.webp",
+     "caption": "Нижний ряд: ящики, мойка и подгонка по стене"
+    }
+   ]
+  }
+ },
+ {
+  "group": "classic",
   "file": "classic-01.webp",
   "w": 1500,
   "h": 1125
