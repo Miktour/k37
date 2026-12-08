@@ -1079,6 +1079,14 @@ body.page-home {
   background-repeat: repeat;
   background-position: center top;
 }
+@supports (background-image: image-set(url("../assets/img/bg-wood-light.avif") type("image/avif"))) {
+  body.page-home {
+    background-image: image-set(
+      url("../assets/img/bg-wood-light.avif") type("image/avif"),
+      url("../assets/img/bg-wood-light.webp") type("image/webp")
+    );
+  }
+}
 body.page-home .section--paper { background: rgba(243, 238, 231, 0.66); }
 body.page-home .promo { box-shadow: 0 24px 60px rgba(60, 45, 30, 0.10); }
 
