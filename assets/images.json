@@ -410,6 +410,39 @@
  },
  {
   "group": "classic",
+  "file": "proj-k10-01.webp",
+  "w": 1600,
+  "h": 1200,
+  "project": {
+   "id": "k10",
+   "title": "Кухня с обеденной зоной у окна",
+   "href": "proekt-kuhnya-klassika-10.html",
+   "photos": [
+    {
+     "file": "proj-k10-01.webp",
+     "caption": "Общий вид: кухня с обеденным столом и витринами"
+    },
+    {
+     "file": "proj-k10-02.webp",
+     "caption": "Портал над плитой и витрины с ромбами"
+    },
+    {
+     "file": "proj-k10-03.webp",
+     "caption": "Рабочая линия: каменная столешница и фартук из плитки"
+    },
+    {
+     "file": "proj-k10-04.webp",
+     "caption": "Витрины с ромбами и резной карниз над ними"
+    },
+    {
+     "file": "proj-k10-05.webp",
+     "caption": "Нижний ряд: ящики, духовка и цоколь без щелей"
+    }
+   ]
+  }
+ },
+ {
+  "group": "classic",
   "file": "classic-01.webp",
   "w": 1500,
   "h": 1125
