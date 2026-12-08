@@ -1094,3 +1094,7 @@ body.page-home .promo { box-shadow: 0 24px 60px rgba(60, 45, 30, 0.10); }
 
 /* Кнопка «Смотреть все работы» под галереей */
 .gallery-more { margin-top: clamp(26px, 3vw, 40px); text-align: center; }
+
+
+/* <picture> не должен менять раскладку — размеры задаёт вложенный img */
+picture { display: contents; }
