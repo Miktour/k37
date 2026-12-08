@@ -101,10 +101,10 @@
     if (lightboxNext) lightboxNext.hidden = !many;
   }
 
-  function openLightbox(items) {
+  function openLightbox(items, start) {
     if (!lightbox || !items || !items.length) return;
     lbItems = items;
-    lbIndex = 0;
+    lbIndex = Math.max(0, Math.min(start || 0, items.length - 1));
     renderLightbox();
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
@@ -124,36 +124,58 @@
     document.body.style.overflow = "";
   }
 
-  function itemsFromCard(card) {
+  function cardItem(card) {
     var img = card.querySelector("img");
-    var holder = card.closest("[data-project]");
-    var raw = (holder && holder.getAttribute("data-project")) || card.getAttribute("data-project");
-    if (raw) {
-      try {
-        var project = JSON.parse(raw);
-        if (project && project.length) return project;
-      } catch (e) { /* fallback ниже */ }
-    }
-    return [{
-      src: (img && (img.getAttribute("data-full") || img.src)) || "",
+    var cap = card.querySelector(".card__caption");
+    return {
+      src: (img && (img.getAttribute("data-full") || img.getAttribute("src"))) || "",
       alt: (img && img.alt) || "",
-      caption: (card.querySelector(".card__caption") || {}).textContent || ""
-    }];
+      caption: ((cap && cap.textContent) || (img && img.alt) || "").trim()
+    };
+  }
+
+  function galleryContainer(card) {
+    return card.closest(".gallery") || card.parentElement || card;
+  }
+
+  function galleryItems(card) {
+    var holder = galleryContainer(card);
+    var cards = Array.prototype.slice.call(holder.querySelectorAll(".card"));
+    var out = cards.map(cardItem).filter(function (it) { return it.src; });
+    return out.length ? out : [cardItem(card)];
+  }
+
+  function projectItems(card) {
+    var holder = card.closest("[data-project]");
+    if (!holder && card.hasAttribute("data-project")) holder = card;
+    if (!holder) return null;
+    try {
+      var arr = JSON.parse(holder.getAttribute("data-project") || "[]");
+      return arr && arr.length ? arr : null;
+    } catch (e) { return null; }
   }
 
   if (grid) {
     grid.addEventListener("click", function (event) {
       var card = event.target.closest(".card");
-      if (!card) return;
-      var items = itemsFromCard(card);
-      if (lightboxImg && items[0]) {
-        openLightbox(items);
+      if (!card || !lightboxImg) return;
+
+      var project = projectItems(card);
+      if (project) {
         var thumb = card.querySelector("img");
-        var started = items.findIndex(function (it) {
-          return thumb && it.src && it.src.indexOf(thumb.getAttribute("src").split("/").pop()) !== -1;
-        });
-        if (started > 0) { lbIndex = started; renderLightbox(); }
+        var fileName = thumb ? (thumb.getAttribute("src") || "").split("/").pop() : "";
+        var start = 0;
+        for (var i = 0; i < project.length; i++) {
+          if (fileName && project[i].src && project[i].src.indexOf(fileName) !== -1) { start = i; break; }
+        }
+        openLightbox(project, start);
+        return;
       }
+
+      var list = galleryItems(card);
+      var cards = Array.prototype.slice.call(galleryContainer(card).querySelectorAll(".card"));
+      var idx = cards.indexOf(card);
+      openLightbox(list, idx > 0 ? Math.min(idx, list.length - 1) : 0);
     });
   }
 
