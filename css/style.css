@@ -1069,3 +1069,15 @@ p:last-child { margin-bottom: 0; }
   cursor: pointer;
   border-radius: var(--radius);
 }
+
+
+/* ---------- Главная: очень светлое дерево с разводами ---------- */
+body.page-home {
+  background-color: var(--paper);
+  background-image: url("../assets/img/bg-wood-light.webp");
+  background-size: 1150px auto;
+  background-repeat: repeat;
+  background-position: center top;
+}
+body.page-home .section--paper { background: rgba(243, 238, 231, 0.66); }
+body.page-home .promo { box-shadow: 0 24px 60px rgba(60, 45, 30, 0.10); }
