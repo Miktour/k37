@@ -1124,3 +1124,13 @@ picture { display: contents; }
 @media (max-width: 560px) {
   .reviews-cta .btn { width: 100%; text-align: center; }
 }
+
+.filters--price { margin-top: 10px; }
+.filters__label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6b6b);
+  align-self: center;
+  margin-right: 4px;
+}

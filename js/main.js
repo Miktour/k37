@@ -56,18 +56,51 @@
     });
   }
 
-  /* gallery filter */
-  function activate(name) {
+  /* gallery filter: стиль + цена */
+  var priceFilters = document.getElementById("priceFilters");
+  var currentCat = "all";
+  var currentPrice = "all";
+
+  function inPriceBand(value, band) {
+    if (band === "all" || !band) return true;
+    if (band === "low") return value > 0 && value < 50000;
+    if (band === "mid") return value >= 50000 && value < 70000;
+    if (band === "high") return value >= 70000;
+    return true;
+  }
+
+  function applyFilters() {
     if (!grid) return;
+    grid.querySelectorAll(".card").forEach(function (card) {
+      var catOk = currentCat === "all" || card.getAttribute("data-cat") === currentCat;
+      var price = parseInt(card.getAttribute("data-price") || "0", 10);
+      var priceOk = currentPrice === "all" || inPriceBand(price, currentPrice);
+      card.classList.toggle("is-hidden", !(catOk && priceOk));
+    });
+    var counter = document.getElementById("filterCount");
+    if (counter) {
+      counter.textContent = grid.querySelectorAll(".card:not(.is-hidden)").length;
+    }
+  }
+
+  function activate(name) {
+    currentCat = name || "all";
     if (filters) {
       filters.querySelectorAll(".chip").forEach(function (chip) {
-        chip.classList.toggle("is-active", chip.getAttribute("data-filter") === name);
+        chip.classList.toggle("is-active", chip.getAttribute("data-filter") === currentCat);
       });
     }
-    grid.querySelectorAll(".card").forEach(function (card) {
-      var match = name === "all" || card.getAttribute("data-cat") === name;
-      card.classList.toggle("is-hidden", !match);
-    });
+    applyFilters();
+  }
+
+  function activatePrice(band) {
+    currentPrice = band || "all";
+    if (priceFilters) {
+      priceFilters.querySelectorAll(".chip").forEach(function (chip) {
+        chip.classList.toggle("is-active", chip.getAttribute("data-price-filter") === currentPrice);
+      });
+    }
+    applyFilters();
   }
 
   if (filters) {
@@ -78,12 +111,22 @@
     });
   }
 
+  if (priceFilters) {
+    priceFilters.addEventListener("click", function (event) {
+      var chip = event.target.closest(".chip");
+      if (!chip) return;
+      activatePrice(chip.getAttribute("data-price-filter"));
+    });
+  }
+
   document.querySelectorAll("[data-filter]").forEach(function (link) {
-    if (link.closest("#filters")) return;
+    if (link.closest("#filters") || link.closest("#priceFilters")) return;
     link.addEventListener("click", function () {
       activate(link.getAttribute("data-filter"));
     });
   });
+
+  applyFilters();
 
   /* lightbox */
   var lbItems = [];
