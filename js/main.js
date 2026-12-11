@@ -140,13 +140,42 @@
     if (lightboxCaption) lightboxCaption.textContent = item.caption || item.alt || "";
     var many = lbItems.length > 1;
     if (lightboxCounter) lightboxCounter.textContent = many ? (lbIndex + 1) + " / " + lbItems.length : "";
+    updateOrderLink();
+    if (lightbox.classList.contains("is-open") && history.replaceState) {
+      history.replaceState(null, "", "#f" + (lbIndex + 1));
+    }
     if (lightboxPrev) lightboxPrev.hidden = !many;
     if (lightboxNext) lightboxNext.hidden = !many;
   }
 
-  function openLightbox(items, start) {
+  var lbTitle = "";
+
+  function projectTitle(card) {
+    var pageH1 = document.querySelector("h1");
+    var fig = card && card.querySelector(".card__caption");
+    var fromCard = fig ? fig.textContent.split("·")[0].trim() : "";
+    if (fromCard && !/^\d+ фото/.test(fromCard)) return fromCard;
+    return (pageH1 && pageH1.textContent.trim()) || document.title.split("—")[0].trim();
+  }
+
+  function updateOrderLink() {
+    var order = document.getElementById("lightboxOrder");
+    if (!order) return;
+    var total = lbItems.length || 1;
+    var src = (lbItems[lbIndex] || {}).src || "";
+    var file = src.split("/").pop() || "";
+    var pageUrl = location.href.split("#")[0];
+    var url = "kontakty.html?proekt=" + encodeURIComponent(lbTitle) +
+      "&foto=" + (lbIndex + 1) + "&vsego=" + total +
+      "&kadr=" + encodeURIComponent(file) +
+      "&ssylka=" + encodeURIComponent(pageUrl) + "#form";
+    order.setAttribute("href", url);
+  }
+
+  function openLightbox(items, start, title) {
     if (!lightbox || !items || !items.length) return;
     lbItems = items;
+    lbTitle = title || "";
     lbIndex = Math.max(0, Math.min(start || 0, items.length - 1));
     renderLightbox();
     lightbox.classList.add("is-open");
@@ -164,6 +193,7 @@
     lightbox.classList.remove("is-open");
     lightboxImg.removeAttribute("src");
     lbItems = [];
+    lbTitle = "";
     document.body.style.overflow = "";
   }
 
@@ -211,14 +241,14 @@
         for (var i = 0; i < project.length; i++) {
           if (fileName && project[i].src && project[i].src.indexOf(fileName) !== -1) { start = i; break; }
         }
-        openLightbox(project, start);
+        openLightbox(project, start, projectTitle(card));
         return;
       }
 
       var list = galleryItems(card);
       var cards = Array.prototype.slice.call(galleryContainer(card).querySelectorAll(".card"));
       var idx = cards.indexOf(card);
-      openLightbox(list, idx > 0 ? Math.min(idx, list.length - 1) : 0);
+      openLightbox(list, idx > 0 ? Math.min(idx, list.length - 1) : 0, projectTitle(card));
     });
   }
 
@@ -371,6 +401,49 @@
     var timerId = setInterval(tick, 1000);
     tick();
   }
+
+/* заявка «Хочу такую»: подставляем работу и кадр в форму */
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var proekt = params.get("proekt");
+    var foto = params.get("foto");
+    if (!proekt || !foto) return;
+    var vsego = params.get("vsego") || "";
+    var ssylka = params.get("ssylka") || "";
+    var comment = document.getElementById("comment");
+    if (!comment) return;
+    var text = "Хочу такую же: " + proekt + ", фото " + foto + (vsego ? " из " + vsego : "") + ".";
+    if (ssylka) text += "\nСсылка на фото: " + ssylka + "#f" + foto;
+    if (!comment.value.trim()) comment.value = text;
+    var note = document.getElementById("orderNote");
+    if (note) {
+      note.innerHTML = "Выбранная работа: <strong>" + proekt.replace(/[<>&]/g, "") + "</strong>, фото " + foto + "." +
+        (ssylka ? ' <a href="' + ssylka + "#f" + foto + '" target="_blank" rel="noopener">открыть фото</a>' : "");
+      note.hidden = false;
+    }
+    var form = document.getElementById("form");
+    if (form) form.scrollIntoView({ block: "center", behavior: "smooth" });
+  })();
+
+  /* прямая ссылка на кадр: project.html#f3 открывает нужное фото */
+  (function () {
+    var m = /^#f(\d+)$/.exec(location.hash || "");
+    if (!m) return;
+    var gallery = document.querySelector(".gallery[data-project]") || document.querySelector(".gallery");
+    if (!gallery) return;
+    var items = null;
+    try { items = JSON.parse(gallery.getAttribute("data-project") || "[]"); } catch (e) { items = null; }
+    if (!items || !items.length) {
+      items = Array.prototype.slice.call(gallery.querySelectorAll(".card")).map(function (card) {
+        var img = card.querySelector("img");
+        return { src: (img && img.getAttribute("src")) || "", alt: (img && img.alt) || "", caption: (img && img.alt) || "" };
+      });
+    }
+    if (!items.length) return;
+    var n = Math.min(parseInt(m[1], 10), items.length);
+    var h1 = document.querySelector("h1");
+    openLightbox(items, Math.max(0, n - 1), (h1 && h1.textContent.trim()) || "");
+  })();
 
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
   var LEAD_ENDPOINT = ""; // https://api.web3forms.com/submit — включится после получения ключа

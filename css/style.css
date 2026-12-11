@@ -1143,3 +1143,42 @@ picture { display: contents; }
 .related__card:hover .related__title { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .related { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .related { grid-template-columns: 1fr; } .related__card img { height: 210px; } }
+
+.lightbox__bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lightbox__order {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 26px;
+  background: var(--brass, #b08d57);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+.lightbox__order:hover { background: #9a7a49; }
+.order-note {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: rgba(176, 141, 87, 0.12);
+  border-left: 3px solid var(--brass, #b08d57);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.order-note a { border-bottom: 1px solid var(--brass, #b08d57); }
+@media (max-width: 640px) {
+  .lightbox__bottom { bottom: 14px; gap: 10px; flex-direction: column-reverse; }
+  .lightbox__order { width: 100%; justify-content: center; }
+}

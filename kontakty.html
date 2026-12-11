@@ -89,7 +89,8 @@
         </div>
         <p style="font-size:14px;color:var(--muted)">Иваново и Ярославль — салоны и производство. Владимир, Кострома и другие города — работаем по замерам и доставке.</p>
       </div>
-      <form class="form" id="form">
+      <p class="order-note" id="orderNote" hidden></p>
+        <form class="form" id="form">
         <h3>Рассчитать проект</h3>
         <p class="form__note">Оставьте телефон — перезвоним, уточним размеры и посчитаем. Это бесплатно.</p>
         <div class="field">
@@ -250,7 +251,10 @@
     <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
   </figure>
   <button class="lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Следующее фото">›</button>
-  <div class="lightbox__counter" id="lightboxCounter" aria-live="polite"></div>
+  <div class="lightbox__bottom">
+    <div class="lightbox__counter" id="lightboxCounter" aria-live="polite"></div>
+    <a class="lightbox__order" id="lightboxOrder" href="kontakty.html#form">Хочу такую</a>
+  </div>
 </div>
 
 <a class="fab fab--form" data-fab href="kontakty.html#form" aria-label="Вызвать замерщика">
