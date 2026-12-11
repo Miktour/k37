@@ -1394,6 +1394,8 @@ body.promo-open { overflow: hidden; }
 .qr-pop {
   position: relative;
   display: none;
+  flex: 0 0 auto;
+  width: 56px;
   padding: 0;
   border: 0;
   background: none;
@@ -1422,7 +1424,7 @@ body.promo-open { overflow: hidden; }
 .qr-pop:hover .qr-pop__big,
 .qr-pop:focus .qr-pop__big,
 .qr-pop:focus-within .qr-pop__big { display: flex; }
-@media (min-width: 1100px) { .qr-pop { display: inline-block; } }
+@media (min-width: 1100px) { .qr-pop { display: inline-block; width: 56px; } }
 
 .footer-qr {
   display: flex;
