@@ -447,26 +447,21 @@
     openLightbox(items, Math.max(0, n - 1), (h1 && h1.textContent.trim()) || "");
   })();
 
-  /* окно с акцией: показываем через 10 секунд, один раз за визит */
+  /* окно с акцией: через 10 секунд, повтор через минуту, галочка — до конца сеанса */
   (function () {
     var modal = document.getElementById("promoModal");
     if (!modal) return;
 
-    var KEY = "mikPromoSeen";
-    var NEVER = "mikPromoNever";
-    var DELAY = 10000;
+    var MUTE = "mikPromoMute";     // галочка: молчим до конца просмотра
+    var FIRST_DELAY = 10000;       // первый показ — через 10 секунд
+    var REPEAT_DELAY = 60000;      // повтор — через минуту после закрытия
+    var timer = null;
 
-    function seen() {
-      try {
-        if (localStorage.getItem(NEVER) === "1") return true;
-        return sessionStorage.getItem(KEY) === "1";
-      } catch (e) { return false; }
+    function muted() {
+      try { return sessionStorage.getItem(MUTE) === "1"; } catch (e) { return false; }
     }
-    function markSeen() {
-      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-    }
-    function neverShow() {
-      try { localStorage.setItem(NEVER, "1"); } catch (e) {}
+    function mute() {
+      try { sessionStorage.setItem(MUTE, "1"); } catch (e) {}
     }
     function isPromoPage() {
       return /akciya-vytyazhka\.html/.test(location.pathname);
@@ -477,18 +472,28 @@
     }
 
     function open() {
+      if (!modal.hidden) return;
       modal.hidden = false;
       document.body.classList.add("promo-open");
       var closeBtn = modal.querySelector(".promo-modal__close");
       if (closeBtn) closeBtn.focus();
-      markSeen();
+    }
+
+    function schedule(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (muted()) return;
+        if (lightboxOpen()) { schedule(5000); return; }
+        open();
+      }, delay);
     }
 
     function close() {
       var never = document.getElementById("promoNever");
-      if (never && never.checked) neverShow();
       modal.hidden = true;
       document.body.classList.remove("promo-open");
+      if (never && never.checked) { mute(); return; }
+      schedule(REPEAT_DELAY);
     }
 
     modal.addEventListener("click", function (event) {
@@ -499,18 +504,8 @@
       if (event.key === "Escape" && !modal.hidden) close();
     });
 
-    if (seen() || isPromoPage()) return;
-
-    setTimeout(function () {
-      if (!modal.hidden) return;
-      if (lightboxOpen()) {
-        var timer = setInterval(function () {
-          if (!lightboxOpen()) { clearInterval(timer); open(); }
-        }, 3000);
-        return;
-      }
-      open();
-    }, DELAY);
+    if (muted() || isPromoPage()) return;
+    schedule(FIRST_DELAY);
   })();
 
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
