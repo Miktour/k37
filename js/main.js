@@ -141,9 +141,6 @@
     var many = lbItems.length > 1;
     if (lightboxCounter) lightboxCounter.textContent = many ? (lbIndex + 1) + " / " + lbItems.length : "";
     updateOrderLink();
-    if (lightbox.classList.contains("is-open") && history.replaceState) {
-      history.replaceState(null, "", "#f" + (lbIndex + 1));
-    }
     if (lightboxPrev) lightboxPrev.hidden = !many;
     if (lightboxNext) lightboxNext.hidden = !many;
   }
@@ -153,8 +150,9 @@
   function projectTitle(card) {
     var pageH1 = document.querySelector("h1");
     var fig = card && card.querySelector(".card__caption");
-    var fromCard = fig ? fig.textContent.split("·")[0].trim() : "";
-    if (fromCard && !/^\d+ фото/.test(fromCard)) return fromCard;
+    var txt = fig ? fig.textContent.trim() : "";
+    // в каталоге подпись карточки — «Название · цена · N фото»; на странице проекта — подпись кадра
+    if (txt.indexOf(" · ") !== -1) return txt.split(" · ")[0].trim();
     return (pageH1 && pageH1.textContent.trim()) || document.title.split("—")[0].trim();
   }
 
@@ -170,6 +168,7 @@
       "&kadr=" + encodeURIComponent(file) +
       "&ssylka=" + encodeURIComponent(pageUrl) + "#form";
     order.setAttribute("href", url);
+    if (history.replaceState) history.replaceState(null, "", "#f" + (lbIndex + 1));
   }
 
   function openLightbox(items, start, title) {
@@ -194,6 +193,7 @@
     lightboxImg.removeAttribute("src");
     lbItems = [];
     lbTitle = "";
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     document.body.style.overflow = "";
   }
 
