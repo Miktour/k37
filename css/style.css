@@ -1228,3 +1228,29 @@ body.lb-open .fab { display: none; }
 .cnc-links__item span { font-size: 11px; line-height: 1; }
 .cnc-links__item--all { font-weight: 600; border-bottom-color: rgba(23, 23, 24, 0.35); }
 @media (max-width: 560px) { .cnc-links { flex-direction: column; align-items: flex-start; gap: 10px; } }
+
+/* поле файлов в форме заявки */
+.field__hint { display: block; margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--muted, #6b6b6b); }
+.form input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px dashed rgba(23, 23, 24, 0.35);
+  background: #fff;
+  font-size: 14px;
+  color: var(--muted, #6b6b6b);
+  cursor: pointer;
+}
+.form input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.form input[type="file"]::file-selector-button:hover { background: var(--ink); color: #fff; }
+.form__files { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.form__files li { padding: 4px 0; border-bottom: 1px solid rgba(23, 23, 24, 0.08); }
+.form__files li span { color: var(--muted, #6b6b6b); }

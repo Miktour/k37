@@ -459,6 +459,32 @@
     box.className = "form__status is-visible " + kind;
   }
 
+  var fileInput = document.getElementById("file");
+  var fileList = document.getElementById("formFiles");
+
+  function humanSize(bytes) {
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(".", ",") + " МБ";
+    return Math.max(1, Math.round(bytes / 1024)) + " КБ";
+  }
+
+  function chosenFiles() {
+    if (!fileInput || !fileInput.files) return [];
+    return Array.prototype.slice.call(fileInput.files);
+  }
+
+  function renderFiles() {
+    if (!fileList) return;
+    var files = chosenFiles();
+    if (!files.length) { fileList.hidden = true; fileList.innerHTML = ""; return; }
+    fileList.innerHTML = files.map(function (f) {
+      var big = f.size > 10 * 1048576 ? " — больше 10 МБ" : "";
+      return "<li>" + f.name.replace(/[<>&]/g, "") + " <span>" + humanSize(f.size) + big + "</span></li>";
+    }).join("");
+    fileList.hidden = false;
+  }
+
+  if (fileInput) fileInput.addEventListener("change", renderFiles);
+
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -472,13 +498,27 @@
         return;
       }
 
+      var files = chosenFiles();
+      if (files.length > 5) {
+        showStatus("is-error", "Можно приложить не больше 5 файлов. Уберите лишние или пришлите их в WhatsApp.");
+        return;
+      }
+      var tooBig = files.filter(function (f) { return f.size > 10 * 1048576; });
+      if (tooBig.length) {
+        showStatus("is-error", "Файл " + tooBig[0].name + " больше 10 МБ. Пришлите его в WhatsApp или на meb37@yandex.ru.");
+        return;
+      }
+      var filesNote = files.length
+        ? "\nФайлы (" + files.length + "): " + files.map(function (f) { return f.name + " (" + humanSize(f.size) + ")"; }).join(", ")
+        : "";
+
       var payload = {
         access_key: LEAD_KEY,
         subject: "Заявка с сайта МиК — " + name.trim(),
         from_name: "Сайт «МиК»",
         name: name.trim(),
         phone: phone.trim(),
-        comment: comment.trim() || "—",
+        comment: (comment.trim() || "—") + filesNote,
         page: location.href,
         botcheck: ""
       };
@@ -487,9 +527,13 @@
         var subject = "Заявка с сайта: " + name.trim();
         var body = "Имя: " + name.trim() + "\nТелефон: " + phone.trim() +
           (comment.trim() ? "\nКомментарий: " + comment.trim() : "") +
-          "\nСтраница: " + location.href;
+          filesNote + "\nСтраница: " + location.href;
         location.href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        showStatus("is-ok", "Открыли почтовое приложение — отправьте письмо. Если оно не открылось, позвоните: +7 (902) 747-33-63.");
+        if (files.length) {
+          showStatus("is-ok", "Письмо открыто — прикрепите к нему файлы вручную, их имена уже в тексте письма. Не получается — отправьте файлы в WhatsApp или на meb37@yandex.ru.");
+        } else {
+          showStatus("is-ok", "Открыли почтовое приложение — отправьте письмо. Если оно не открылось, позвоните: +7 (902) 747-33-63.");
+        }
         return;
       }
 

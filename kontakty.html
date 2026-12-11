@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/logo-mik.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.min.css?v=10">
+<link rel="stylesheet" href="css/style.min.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"Мебельная фабрика «МиК»",
 "description":"Кухни, шкафы-купе, прихожие и мебель на заказ. Своё производство с 1995 года.",
@@ -105,7 +105,13 @@
         </div>
         <div class="field">
           <label for="comment">Что нужно</label>
-          <textarea id="comment" name="comment" placeholder="Например: кухня 3,2 м, МДФ эмаль, встроенная техника"></textarea>
+          <textarea id="comment" name="comment" placeholder="Например: проект кухни в «Базис-Мебельщик», раскрой, присадка и облицовка кромкой или фасады для классической кухни"></textarea>
+        </div>
+        <div class="field">
+          <label for="file">Файлы проекта</label>
+          <input id="file" name="file" type="file" multiple accept=".b3d,.dxf,.dwg,.pdf,.jpg,.jpeg,.png,.zip,.rar,.7z,.xls,.xlsx,.doc,.docx">
+          <span class="field__hint">Чертёж, модель из «Базиса», эскиз или фото. До 10 МБ на файл, не больше 5 файлов.</span>
+          <ul class="form__files" id="formFiles" hidden></ul>
         </div>
         <button class="btn" type="submit" id="formSubmit">Отправить заявку</button>
         <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
