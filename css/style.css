@@ -1158,7 +1158,10 @@ picture { display: contents; }
 .lightbox__order {
   display: inline-flex;
   align-items: center;
-  padding: 13px 26px;
+  text-align: center;
+  padding: 14px 28px;
+  max-width: min(90vw, 420px);
+  line-height: 1.25;
   background: var(--brass, #b08d57);
   color: #fff;
   font-size: 15px;

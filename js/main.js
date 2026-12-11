@@ -412,7 +412,7 @@
     var ssylka = params.get("ssylka") || "";
     var comment = document.getElementById("comment");
     if (!comment) return;
-    var text = "Хочу такую же: " + proekt + ", фото " + foto + (vsego ? " из " + vsego : "") + ".";
+    var text = "Хочу такую по моим размерам: " + proekt + ", фото " + foto + (vsego ? " из " + vsego : "") + ".";
     if (ssylka) text += "\nСсылка на фото: " + ssylka + "#f" + foto;
     if (!comment.value.trim()) comment.value = text;
     var note = document.getElementById("orderNote");
