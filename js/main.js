@@ -455,7 +455,7 @@
     var MUTE = "mikPromoMute";     // галочка: молчим до конца просмотра
     var SHOWN = "mikPromoShown";   // сколько раз уже показали
     var NEXT = "mikPromoNext";     // когда показывать в следующий раз (метка времени)
-    var FIRST_DELAY = 10000;
+    var FIRST_DELAY = 30000;
     var REPEAT_DELAY = 180000;
     var MAX_SHOWS = 2;
     var timer = null;
