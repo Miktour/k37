@@ -448,8 +448,8 @@
   })();
 
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
-  var LEAD_ENDPOINT = ""; // https://api.web3forms.com/submit — включится после получения ключа
-  var LEAD_KEY = ""; // ключ Web3Forms для meb37@yandex.ru
+  var LEAD_ENDPOINT = "https://api.web3forms.com/submit"; // приёмник заявок Web3Forms
+  var LEAD_KEY = ""; // сюда вставляется ключ Web3Forms для meb37@yandex.ru
   var LEAD_EMAIL = "meb37@yandex.ru";
 
   function showStatus(kind, text) {
@@ -523,7 +523,7 @@
         botcheck: ""
       };
 
-      if (!LEAD_ENDPOINT) {
+      if (!LEAD_ENDPOINT || !LEAD_KEY) {
         var subject = "Заявка с сайта: " + name.trim();
         var body = "Имя: " + name.trim() + "\nТелефон: " + phone.trim() +
           (comment.trim() ? "\nКомментарий: " + comment.trim() : "") +
