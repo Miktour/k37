@@ -447,35 +447,40 @@
     openLightbox(items, Math.max(0, n - 1), (h1 && h1.textContent.trim()) || "");
   })();
 
-  /* окно с акцией: через 10 секунд, повтор через минуту, галочка — до конца сеанса */
+  /* окно с акцией: 10 секунд, повтор через 3 минуты, не больше 2 показов за визит */
   (function () {
     var modal = document.getElementById("promoModal");
     if (!modal) return;
 
     var MUTE = "mikPromoMute";     // галочка: молчим до конца просмотра
-    var FIRST_DELAY = 10000;       // первый показ — через 10 секунд
-    var REPEAT_DELAY = 180000;     // повтор — через 3 минуты после закрытия
-    var MAX_SHOWS = 2;             // больше двух раз за визит не показываем
-    var shown = 0;
+    var SHOWN = "mikPromoShown";   // сколько раз уже показали
+    var NEXT = "mikPromoNext";     // когда показывать в следующий раз (метка времени)
+    var FIRST_DELAY = 10000;
+    var REPEAT_DELAY = 180000;
+    var MAX_SHOWS = 2;
     var timer = null;
 
-    function muted() {
-      try { return sessionStorage.getItem(MUTE) === "1"; } catch (e) { return false; }
+    function store(key, value) {
+      try { sessionStorage.setItem(key, String(value)); } catch (e) {}
     }
-    function mute() {
-      try { sessionStorage.setItem(MUTE, "1"); } catch (e) {}
+    function load(key) {
+      try {
+        var v = sessionStorage.getItem(key);
+        return v === null ? null : v;
+      } catch (e) { return null; }
     }
-    function isPromoPage() {
-      return /akciya-vytyazhka\.html/.test(location.pathname);
-    }
+    function muted() { return load(MUTE) === "1"; }
+    function showsDone() { return parseInt(load(SHOWN) || "0", 10) || 0; }
+    function isPromoPage() { return /akciya-vytyazhka\.html/.test(location.pathname); }
     function lightboxOpen() {
       var lb = document.getElementById("lightbox");
       return lb && lb.classList.contains("is-open");
     }
 
     function open() {
-      if (!modal.hidden || shown >= MAX_SHOWS) return;
-      shown++;
+      if (!modal.hidden || showsDone() >= MAX_SHOWS) return;
+      store(SHOWN, showsDone() + 1);
+      store(NEXT, 0);
       modal.hidden = false;
       document.body.classList.add("promo-open");
       var closeBtn = modal.querySelector(".promo-modal__close");
@@ -485,18 +490,19 @@
     function schedule(delay) {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        if (muted()) return;
+        if (muted() || showsDone() >= MAX_SHOWS) return;
         if (lightboxOpen()) { schedule(5000); return; }
         open();
-      }, delay);
+      }, Math.max(0, delay));
     }
 
     function close() {
       var never = document.getElementById("promoNever");
       modal.hidden = true;
       document.body.classList.remove("promo-open");
-      if (never && never.checked) { mute(); return; }
-      if (shown >= MAX_SHOWS) return;
+      if (never && never.checked) { store(MUTE, 1); return; }
+      if (showsDone() >= MAX_SHOWS) return;
+      store(NEXT, Date.now() + REPEAT_DELAY);
       schedule(REPEAT_DELAY);
     }
 
@@ -508,8 +514,11 @@
       if (event.key === "Escape" && !modal.hidden) close();
     });
 
-    if (muted() || isPromoPage()) return;
-    schedule(FIRST_DELAY);
+    if (muted() || isPromoPage() || showsDone() >= MAX_SHOWS) return;
+
+    var next = parseInt(load(NEXT) || "0", 10) || 0;
+    var wait = next > Date.now() ? next - Date.now() : FIRST_DELAY;
+    schedule(wait);
   })();
 
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
