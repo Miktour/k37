@@ -454,7 +454,9 @@
 
     var MUTE = "mikPromoMute";     // галочка: молчим до конца просмотра
     var FIRST_DELAY = 10000;       // первый показ — через 10 секунд
-    var REPEAT_DELAY = 60000;      // повтор — через минуту после закрытия
+    var REPEAT_DELAY = 180000;     // повтор — через 3 минуты после закрытия
+    var MAX_SHOWS = 2;             // больше двух раз за визит не показываем
+    var shown = 0;
     var timer = null;
 
     function muted() {
@@ -472,7 +474,8 @@
     }
 
     function open() {
-      if (!modal.hidden) return;
+      if (!modal.hidden || shown >= MAX_SHOWS) return;
+      shown++;
       modal.hidden = false;
       document.body.classList.add("promo-open");
       var closeBtn = modal.querySelector(".promo-modal__close");
@@ -493,6 +496,7 @@
       modal.hidden = true;
       document.body.classList.remove("promo-open");
       if (never && never.checked) { mute(); return; }
+      if (shown >= MAX_SHOWS) return;
       schedule(REPEAT_DELAY);
     }
 
