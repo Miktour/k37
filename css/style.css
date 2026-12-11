@@ -1333,3 +1333,34 @@ body.promo-open { overflow: hidden; }
   cursor: pointer;
 }
 .promo-modal__never input { width: 16px; height: 16px; accent-color: #f3e2c6; cursor: pointer; }
+
+/* мини-отзывы в блоке на «О компании» */
+.reviews-cta__stars { color: #b08d57; letter-spacing: 2px; margin-right: 6px; }
+.reviews-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 20px;
+}
+.reviews-mini__item {
+  background: #fff;
+  border: 1px solid rgba(23, 23, 24, 0.08);
+  border-radius: 4px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reviews-mini__head { display: flex; flex-direction: column; gap: 2px; }
+.reviews-mini__head strong { font-size: 14px; }
+.reviews-mini__head span { font-size: 12px; color: var(--muted, #6b6b6b); }
+.reviews-mini__stars { color: #b08d57; font-size: 13px; letter-spacing: 2px; }
+.reviews-mini__item p { margin: 0; font-size: 13px; line-height: 1.5; color: #3a3a3b; }
+.reviews-mini__link {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--teal, #17605e);
+  border-bottom: 1px solid rgba(23, 96, 94, 0.35);
+  align-self: flex-start;
+}
+@media (max-width: 900px) { .reviews-mini { grid-template-columns: 1fr; } }
