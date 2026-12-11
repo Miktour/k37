@@ -1254,3 +1254,6 @@ body.lb-open .fab { display: none; }
 .form__files { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
 .form__files li { padding: 4px 0; border-bottom: 1px solid rgba(23, 23, 24, 0.08); }
 .form__files li span { color: var(--muted, #6b6b6b); }
+
+/* кнопка, которая должна быть видна и на компьютере, и на телефоне */
+.fab--always { display: inline-flex !important; }
