@@ -455,15 +455,16 @@
     var proekt = params.get("proekt");
     if (!proekt) return;
 
-    var parts = ["Интересует как на фото: " + proekt];
+    var text = "Интересует как на фото: " + proekt;
     var link = params.get("ssylka");
-    if (link) parts.push(link);
-    var kadr = params.get("kadr");
-    if (kadr) parts.push("кадр " + kadr);
+    if (link) {
+      var slug = link.split("/").pop().replace(/\.html.*$/, "");
+      if (slug) text += " (" + slug + ")";
+    }
 
     var baseUrl = frame.getAttribute("data-base") || frame.src;
     var answer = "answer_short_text_9008996274136272";
-    frame.src = baseUrl + "&" + answer + "=" + encodeURIComponent(parts.join(" · "));
+    frame.src = baseUrl + "&" + answer + "=" + encodeURIComponent(text.slice(0, 200));
   })();
 
   /* окно с акцией: 10 секунд, повтор через 3 минуты, не больше 2 показов за визит */
