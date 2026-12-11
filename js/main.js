@@ -178,6 +178,7 @@
     lbIndex = Math.max(0, Math.min(start || 0, items.length - 1));
     renderLightbox();
     lightbox.classList.add("is-open");
+    document.body.classList.add("lb-open");
     document.body.style.overflow = "hidden";
   }
 
@@ -190,6 +191,7 @@
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
+    document.body.classList.remove("lb-open");
     lightboxImg.removeAttribute("src");
     lbItems = [];
     lbTitle = "";
