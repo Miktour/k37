@@ -945,7 +945,6 @@ p:last-child { margin-bottom: 0; }
     border-color: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(2px);
   }
-  .lightbox img { max-width: calc(100vw - 76px); }
   .lightbox__caption { font-size: var(--fs-sm); }
 }
 .lightbox__close {
