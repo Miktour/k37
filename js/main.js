@@ -453,13 +453,20 @@
     if (!modal) return;
 
     var KEY = "mikPromoSeen";
+    var NEVER = "mikPromoNever";
     var DELAY = 10000;
 
     function seen() {
-      try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+      try {
+        if (localStorage.getItem(NEVER) === "1") return true;
+        return sessionStorage.getItem(KEY) === "1";
+      } catch (e) { return false; }
     }
     function markSeen() {
       try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    function neverShow() {
+      try { localStorage.setItem(NEVER, "1"); } catch (e) {}
     }
     function isPromoPage() {
       return /akciya-vytyazhka\.html/.test(location.pathname);
@@ -478,6 +485,8 @@
     }
 
     function close() {
+      var never = document.getElementById("promoNever");
+      if (never && never.checked) neverShow();
       modal.hidden = true;
       document.body.classList.remove("promo-open");
     }
