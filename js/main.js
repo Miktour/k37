@@ -447,6 +447,63 @@
     openLightbox(items, Math.max(0, n - 1), (h1 && h1.textContent.trim()) || "");
   })();
 
+  /* окно с акцией: показываем через 10 секунд, один раз за визит */
+  (function () {
+    var modal = document.getElementById("promoModal");
+    if (!modal) return;
+
+    var KEY = "mikPromoSeen";
+    var DELAY = 10000;
+
+    function seen() {
+      try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function markSeen() {
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    function isPromoPage() {
+      return /akciya-vytyazhka\.html/.test(location.pathname);
+    }
+    function lightboxOpen() {
+      var lb = document.getElementById("lightbox");
+      return lb && lb.classList.contains("is-open");
+    }
+
+    function open() {
+      modal.hidden = false;
+      document.body.classList.add("promo-open");
+      var closeBtn = modal.querySelector(".promo-modal__close");
+      if (closeBtn) closeBtn.focus();
+      markSeen();
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove("promo-open");
+    }
+
+    modal.addEventListener("click", function (event) {
+      if (event.target.closest("[data-promo-close]")) close();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !modal.hidden) close();
+    });
+
+    if (seen() || isPromoPage()) return;
+
+    setTimeout(function () {
+      if (!modal.hidden) return;
+      if (lightboxOpen()) {
+        var timer = setInterval(function () {
+          if (!lightboxOpen()) { clearInterval(timer); open(); }
+        }, 3000);
+        return;
+      }
+      open();
+    }, DELAY);
+  })();
+
   /* form -> email: Web3Forms (после получения ключа) либо mailto как запасной путь */
   var LEAD_ENDPOINT = "https://api.web3forms.com/submit"; // приёмник заявок Web3Forms
   var LEAD_KEY = ""; // сюда вставляется ключ Web3Forms для meb37@yandex.ru

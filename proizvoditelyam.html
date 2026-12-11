@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/logo-mik.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="128x128">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.min.css?v=12">
+<link rel="stylesheet" href="css/style.min.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"Мебельная фабрика «МиК»",
 "description":"Кухни, шкафы-купе, прихожие и мебель на заказ. Своё производство с 1995 года.",
@@ -249,12 +249,27 @@
   </a>
 </div>
 
+<div class="promo-modal" id="promoModal" hidden>
+  <div class="promo-modal__backdrop" data-promo-close></div>
+  <div class="promo-modal__card" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
+    <button class="promo-modal__close" type="button" aria-label="Закрыть" data-promo-close>✕</button>
+    <span class="promo-modal__eyebrow">Акция до 6 января</span>
+    <h2 class="promo-modal__title" id="promoModalTitle">Вытяжка в подарок</h2>
+    <p class="promo-modal__text">При заказе кухни с порталом встраиваемую вытяжку и её подключение берём на себя. Портал делаем в своём цехе, поэтому можем позволить подарок.</p>
+    <div class="promo-modal__actions">
+      <a class="btn" href="akciya-vytyazhka.html">Подробнее об акции</a>
+      <button class="btn btn--ghost" type="button" data-promo-close>Позже</button>
+    </div>
+    <p class="promo-modal__note">Количество вытяжек ограничено — их закупаем заранее.</p>
+  </div>
+</div>
+
 <a class="fab fab--call fab--always" data-fab href="tel:+79027473363" aria-label="Позвонить">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h1.9c.7 0 1.3.5 1.5 1.2l.8 3c.1.6-.1 1.2-.6 1.5l-1.3.9a12.5 12.5 0 0 0 5.6 5.6l.9-1.3c.3-.5.9-.7 1.5-.6l3 .8c.7.2 1.2.8 1.2 1.5v1.9c0 .8-.7 1.5-1.5 1.5H19C10.7 20 4 13.3 4 5.5z"/></svg>
   <span>Позвонить</span>
 </a>
 
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
