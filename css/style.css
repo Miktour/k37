@@ -1210,3 +1210,21 @@ body.lb-open .fab { display: none; }
     border-radius: 14px;
   }
 }
+
+/* ссылки на видео с производства */
+.cnc-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; align-items: center; }
+.cnc-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 23, 24, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.cnc-links__item:hover { border-color: var(--brass, #b08d57); color: var(--brass, #b08d57); }
+.cnc-links__item span { font-size: 11px; line-height: 1; }
+.cnc-links__item--all { font-weight: 600; border-bottom-color: rgba(23, 23, 24, 0.35); }
+@media (max-width: 560px) { .cnc-links { flex-direction: column; align-items: flex-start; gap: 10px; } }
