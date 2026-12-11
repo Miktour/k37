@@ -457,20 +457,23 @@
 
     var parts = [proekt];
 
+    var link = params.get("ssylka");
+    if (link) {
+      var slug = link.split("/").pop().replace(/\.html.*$/, "");
+      if (slug) parts.push(slug);
+    }
+
     var kadr = params.get("kadr");
     if (kadr) {
       var origin = location.origin + location.pathname.replace(/[^/]*$/, "");
       parts.push("фото: " + origin + "assets/img/" + kadr);
     }
 
-    var link = params.get("ssylka");
-    if (link) parts.push(link);
-
-    var text = "Интересует как на фото: " + parts.join(" · ");
+    var text = parts.join(" · ");
 
     var baseUrl = frame.getAttribute("data-base") || frame.src;
     var answer = "answer_short_text_9008996274136272";
-    frame.src = baseUrl + "&" + answer + "=" + encodeURIComponent(text.slice(0, 240));
+    frame.src = baseUrl + "&" + answer + "=" + encodeURIComponent(text.slice(0, 200));
   })();
 
   /* окно с акцией: 10 секунд, повтор через 3 минуты, не больше 2 показов за визит */
