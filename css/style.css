@@ -1389,3 +1389,46 @@ body.promo-open { overflow: hidden; }
 @media (max-width: 560px) {
   .form-embed iframe { height: 1120px; }
 }
+
+/* QR-код для звонка */
+.qr-pop {
+  position: relative;
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.qr-pop img { display: block; width: 56px; height: 56px; border-radius: 4px; background: #fff; }
+.qr-pop__big {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  width: 224px;
+  background: #fff;
+  border: 1px solid rgba(23, 23, 24, 0.08);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -18px rgba(23, 23, 24, 0.45);
+  z-index: 80;
+  text-align: center;
+}
+.qr-pop__big img { width: 200px; height: 200px; margin: 0 auto; }
+.qr-pop__cap { font-size: 12px; line-height: 1.4; color: var(--muted, #6b6b6b); }
+.qr-pop:hover .qr-pop__big,
+.qr-pop:focus .qr-pop__big,
+.qr-pop:focus-within .qr-pop__big { display: flex; }
+@media (min-width: 1100px) { .qr-pop { display: inline-block; } }
+
+.footer-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.footer-qr img { width: 104px; height: 104px; border-radius: 4px; background: #fff; padding: 6px; }
+.footer-qr span { font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, 0.65); max-width: 150px; }
