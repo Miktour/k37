@@ -1117,6 +1117,7 @@ picture { display: contents; }
   padding-top: 22px;
   border-top: 1px solid rgba(23, 23, 24, 0.12);
 }
+.reviews-cta__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .reviews-cta__score { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; }
 .reviews-cta__score strong { font-family: var(--serif, Georgia, serif); font-size: 26px; line-height: 1.1; }
 .reviews-cta__score span { font-size: 14px; color: var(--muted, #6b6b6b); line-height: 1.4; }
