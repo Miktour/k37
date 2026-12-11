@@ -1171,17 +1171,17 @@ picture { display: contents; }
   align-items: center;
   padding: 11px 20px;
   border-radius: 999px;
-  background: var(--brass, #b08d57);
+  background: #12787c;
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.lightbox__order:hover { background: #9a7a49; transform: translateY(-1px); }
+.lightbox__order:hover { background: #0d6265; transform: translateY(-1px); }
 @media (max-width: 640px) {
   .lightbox__order { right: 10px; bottom: 10px; padding: 9px 14px; font-size: 12px; }
   .lightbox__bottom { bottom: 12px; }
