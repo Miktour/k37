@@ -133,6 +133,7 @@
   var lbIndex = 0;
 
   function renderLightbox() {
+    setProjectLink(lbItems);
     if (!lightbox || !lbItems.length) return;
     var item = lbItems[lbIndex] || {};
     lightboxImg.src = item.src || "";
@@ -171,11 +172,28 @@
     if (history.replaceState) history.replaceState(null, "", "#f" + (lbIndex + 1));
   }
 
+  function setProjectLink(items) {
+    var btn = document.getElementById("lightboxProject");
+    if (!btn) return;
+    var href = "";
+    for (var i = 0; i < (items || []).length; i++) {
+      if (items[i] && items[i].href) { href = items[i].href; break; }
+    }
+    if (href) {
+      btn.setAttribute("href", href);
+      btn.hidden = false;
+    } else {
+      btn.setAttribute("href", "#");
+      btn.hidden = true;
+    }
+  }
+
   function openLightbox(items, start, title) {
     if (!lightbox || !items || !items.length) return;
     lbItems = items;
     lbTitle = title || "";
     lbIndex = Math.max(0, Math.min(start || 0, items.length - 1));
+    setProjectLink(items);
     renderLightbox();
     lightbox.classList.add("is-open");
     document.body.classList.add("lb-open");

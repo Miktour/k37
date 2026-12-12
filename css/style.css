@@ -1635,3 +1635,33 @@ body.promo-open { overflow: hidden; }
   .hero-slider__nav { width: 38px; height: 38px; font-size: 20px; }
   .hero-slider__ctl { gap: 10px; }
 }
+
+/* ссылка «Смотреть проект» в карточках каталога */
+.card__more {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--teal, #17605e);
+  border-bottom: 1px solid rgba(23, 96, 94, 0.4);
+}
+.card__more:hover { color: var(--ink); border-color: var(--ink); }
+
+/* кнопка «Открыть проект» в просмотрщике фото */
+.lightbox__project {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 5;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
+}
+.lightbox__project:hover { background: var(--ink); color: #fff; }
+.lightbox__project[hidden] { display: none; }
+@media (max-width: 560px) {
+  .lightbox__project { left: 14px; bottom: 78px; padding: 10px 16px; font-size: 14px; }
+}
