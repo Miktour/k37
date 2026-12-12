@@ -1456,3 +1456,10 @@ body.promo-open { overflow: hidden; }
 .tiles-band .tile { aspect-ratio: 4 / 3; }
 @media (max-width: 860px) { .tiles-band__inner { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .tiles-band__inner { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+@media (max-width: 1150px) {
+  .nav { gap: 8px; }
+  .nav a { font-size: 12.5px; }
+  .header__phone { font-size: 12.5px; }
+  .header__cta { padding: 9px 12px; font-size: 12.5px; }
+}
