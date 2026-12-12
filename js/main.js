@@ -483,8 +483,24 @@
     var timer = null;
     var DELAY = 6000;
 
+    var worksBtn = document.getElementById("heroWorks");
+
+    function renderWorks() {
+      if (!worksBtn) return;
+      var slide = slides[index];
+      var href = slide ? slide.getAttribute("data-href") : "";
+      if (!playing && href) {
+        worksBtn.textContent = "Смотреть проект";
+        worksBtn.setAttribute("href", href);
+      } else {
+        worksBtn.textContent = "Смотреть работы";
+        worksBtn.setAttribute("href", "raboty.html");
+      }
+    }
+
     function render() {
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === index); });
+      renderWorks();
       dots.forEach(function (d, i) { d.classList.toggle("is-active", i === index); });
       if (counter) counter.textContent = (index + 1) + " / " + slides.length;
     }
@@ -502,6 +518,7 @@
         pauseBtn.setAttribute("aria-pressed", state ? "false" : "true");
       }
       state ? start() : stop();
+      renderWorks();
     }
 
     if (prev) prev.addEventListener("click", function () { go(index - 1); start(); });
