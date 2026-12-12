@@ -447,6 +447,81 @@
     openLightbox(items, Math.max(0, n - 1), (h1 && h1.textContent.trim()) || "");
   })();
 
+  /* слайдер работ на главной: автопрокрутка с паузой */
+  (function () {
+    var root = document.getElementById("homeSlider");
+    if (!root) return;
+
+    var track = root.querySelector(".slider__track");
+    var slides = [].slice.call(root.querySelectorAll(".slider__slide"));
+    var dots = [].slice.call(root.querySelectorAll(".slider__dot"));
+    var prev = document.getElementById("sliderPrev");
+    var next = document.getElementById("sliderNext");
+    var pauseBtn = document.getElementById("sliderPause");
+    var counter = document.getElementById("sliderCount");
+    if (!track || slides.length < 2) return;
+
+    var index = 0;
+    var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timer = null;
+    var DELAY = 5000;
+
+    function render() {
+      track.style.transform = "translateX(" + (-index * 100) + "%)";
+      slides.forEach(function (s, i) { s.setAttribute("aria-hidden", i === index ? "false" : "true"); });
+      dots.forEach(function (d, i) { d.classList.toggle("is-active", i === index); });
+      if (counter) counter.textContent = (index + 1) + " / " + slides.length;
+    }
+
+    function go(to) {
+      index = (to + slides.length) % slides.length;
+      render();
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+
+    function start() {
+      if (!playing) return;
+      stop();
+      timer = setInterval(function () { go(index + 1); }, DELAY);
+    }
+
+    function setPlaying(state) {
+      playing = state;
+      if (pauseBtn) {
+        pauseBtn.textContent = state ? "Пауза" : "Продолжить";
+        pauseBtn.setAttribute("aria-pressed", state ? "false" : "true");
+      }
+      state ? start() : stop();
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(index - 1); start(); });
+    if (next) next.addEventListener("click", function () { go(index + 1); start(); });
+    dots.forEach(function (d, i) {
+      d.addEventListener("click", function () { go(i); start(); });
+    });
+    if (pauseBtn) pauseBtn.addEventListener("click", function () { setPlaying(!playing); });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", function () { if (playing) start(); });
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", function () { if (playing) start(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else if (playing) start();
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { go(index - 1); start(); }
+      if (e.key === "ArrowRight") { go(index + 1); start(); }
+    });
+
+    render();
+    if (!playing && pauseBtn) {
+      pauseBtn.textContent = "Продолжить";
+      pauseBtn.setAttribute("aria-pressed", "true");
+    }
+    start();
+  })();
+
   /* предзаполнение Яндекс-формы из карточки проекта */
   (function () {
     var frame = document.getElementById("yandexForm");
