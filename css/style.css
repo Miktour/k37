@@ -1684,3 +1684,14 @@ body.promo-open { overflow: hidden; }
   color: rgba(255, 255, 255, 0.55);
   letter-spacing: 0.01em;
 }
+
+/* строка под кнопками первого экрана */
+.hero__note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.hero__note a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+.hero__note a:hover { border-color: #fff; }
