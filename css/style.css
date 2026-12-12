@@ -1637,14 +1637,22 @@ body.promo-open { overflow: hidden; }
 }
 
 /* ссылка «Смотреть проект» в карточках каталога */
+.card { position: relative; }
 .card__more {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--teal, #17605e);
-  border-bottom: 1px solid rgba(23, 96, 94, 0.4);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
 }
-.card__more:hover { color: var(--ink); border-color: var(--ink); }
+.card__more:hover { background: var(--ink); color: #fff; }
 
 /* кнопка «Открыть проект» в просмотрщике фото */
 .lightbox__project {
