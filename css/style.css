@@ -1551,3 +1551,83 @@ body.promo-open { overflow: hidden; }
   .slider__slide figcaption strong { font-size: 16px; }
   .slider__slide figcaption span { font-size: 12.5px; }
 }
+
+/* ---------- слайдер в первом экране ---------- */
+.hero-slider { overflow: hidden; background: #1b1b1c; }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+.hero-slide figcaption {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  top: clamp(120px, 17vh, 190px);
+  max-width: 300px;
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.hero-slider__ctl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.hero-slider__pause {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.hero-slider__pause:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.hero-slider__dots { display: flex; gap: 7px; }
+.hero-dot {
+  width: 24px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+.hero-dot.is-active { background: #fff; }
+.hero-slider__count { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+.hero-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+.hero-slider__nav:hover { background: rgba(255, 255, 255, 0.9); color: var(--ink); }
+.hero-slider__nav--prev { left: clamp(10px, 1.5vw, 22px); }
+.hero-slider__nav--next { right: clamp(10px, 1.5vw, 22px); }
+@media (max-width: 860px) {
+  .hero-slide figcaption { display: none; }
+  .hero-slider__nav { width: 38px; height: 38px; font-size: 20px; }
+  .hero-slider__ctl { gap: 10px; }
+}
