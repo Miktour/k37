@@ -1449,3 +1449,10 @@ body.promo-open { overflow: hidden; }
   .header__phone { font-size: 13px; }
   .header__cta { padding: 10px 14px; font-size: 13px; }
 }
+
+/* полоса категорий под главным фото */
+.tiles-band { background: var(--paper, #f7f4ef); padding: clamp(16px, 2.6vw, 30px) 0 clamp(20px, 3vw, 34px); }
+.tiles-band__inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tiles-band .tile { aspect-ratio: 4 / 3; }
+@media (max-width: 860px) { .tiles-band__inner { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tiles-band__inner { grid-template-columns: 1fr; } }
