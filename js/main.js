@@ -806,7 +806,7 @@
           }
         });
       }, { threshold: [0.55] });
-      videoBlocks.forEach((fig) => io.observe(fig));
+      videoBlocks.forEach((fig) => { if (!fig.hasAttribute("data-video-click")) io.observe(fig); });
     }
   }
 
