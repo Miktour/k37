@@ -776,4 +776,38 @@
       phoneInput.value = out;
     });
   }
+
+  /* видео о производстве: грузим и запускаем, когда блок появился на экране */
+  const videoBlocks = document.querySelectorAll(".video-embed[data-video-src]");
+  if (videoBlocks.length) {
+    const loadVideo = (fig) => {
+      if (fig.dataset.loaded === "1") return;
+      fig.dataset.loaded = "1";
+      const frame = document.createElement("iframe");
+      frame.src = fig.dataset.videoSrc;
+      frame.title = fig.dataset.videoTitle || "Видео о производстве";
+      frame.setAttribute("allow", "clipboard-write; autoplay; fullscreen; picture-in-picture");
+      frame.setAttribute("allowfullscreen", "");
+      fig.appendChild(frame);
+      fig.classList.add("is-loaded");
+    };
+
+    videoBlocks.forEach((fig) => {
+      const btn = fig.querySelector(".video-embed__play");
+      if (btn) btn.addEventListener("click", () => loadVideo(fig));
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            loadVideo(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: [0.55] });
+      videoBlocks.forEach((fig) => io.observe(fig));
+    }
+  }
+
 })();
