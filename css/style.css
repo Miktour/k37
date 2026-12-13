@@ -1769,3 +1769,16 @@ body.promo-open { overflow: hidden; }
 @media (max-width: 720px) {
   .video-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- фото внутри текста ---------- */
+
+.photo-inline {
+  margin: clamp(22px, 3.2vw, 32px) 0;
+  max-width: 620px;
+}
+.photo-inline img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.photo-inline figcaption { margin-top: 10px; }
